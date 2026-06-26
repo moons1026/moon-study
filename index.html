@@ -1,0 +1,498 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✨ 小月亮考研魔法之旅 ✨</title>
+    <style>
+        :root {
+            --pink: #F8B4D9; --pink-dark: #E891B8; --pink-light: #FFE4F0;
+            --lavender: #C9A7EB; --lavender-light: #E8D5F5;
+            --gold: #FCE38A; --gold-light: #FFF3C4;
+            --text-dark: #4A3F5C; --text-light: #7A6F90;
+            --card-bg: rgba(255,255,255,0.88);
+            --shadow-color: rgba(180,140,200,0.25); --radius: 18px;
+        }
+        *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+        body {
+            font-family: 'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+            background: linear-gradient(135deg,#FFF0F5 0%,#F5E6FF 30%,#FFF0F5 60%,#F0E6FF 100%);
+            background-attachment: fixed; min-height: 100vh;
+            color: var(--text-dark); overflow-x: hidden; position: relative;
+        }
+        #stars-container { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+        .float-star { position:absolute; border-radius:50%; animation: floatStar linear infinite; opacity:0.5; }
+        @keyframes floatStar {
+            0% { transform:translateY(110vh) rotate(0deg) scale(0); opacity:0; }
+            10% { opacity:0.6; } 90% { opacity:0.6; }
+            100% { transform:translateY(-10vh) rotate(720deg) scale(1); opacity:0; }
+        }
+        .app-container { position:relative; z-index:1; max-width:1300px; margin:0 auto; padding:20px 20px 40px; }
+        .header { text-align:center; padding:30px 20px 20px; margin-bottom:28px; position:relative; }
+        .header::after { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:120px; height:3px; background:linear-gradient(90deg,transparent,var(--pink),var(--lavender),transparent); border-radius:2px; }
+        .header h1 { font-size:clamp(1.6rem,5vw,2.6rem); color:var(--text-dark); letter-spacing:2px; line-height:1.4; }
+        .header h1 .highlight { background:linear-gradient(135deg,var(--pink-dark),var(--lavender)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .header .subtitle { margin-top:6px; font-size:clamp(0.9rem,2.5vw,1.1rem); color:var(--text-light); letter-spacing:4px; }
+        .header .subtitle span { display:inline-block; margin:0 8px; }
+        .header .sparkle-deco { font-size:1.2rem; animation:sparklePulse 2s ease-in-out infinite; }
+        @keyframes sparklePulse { 0%,100% { opacity:0.6; transform:scale(1); } 50% { opacity:1; transform:scale(1.3); } }
+        .header .title-stars { display:inline-block; animation:sparklePulse 2s ease-in-out infinite; }
+        .header .title-stars:nth-child(1) { animation-delay:0s; }
+        .header .title-stars:nth-child(3) { animation-delay:1s; }
+        .main-grid { display:grid; grid-template-columns:1fr 2fr 1fr; gap:20px; align-items:start; }
+        .card { background:var(--card-bg); backdrop-filter:blur(12px); border-radius:var(--radius); padding:24px 22px; box-shadow:0 6px 30px var(--shadow-color); border:1px solid rgba(255,255,255,0.6); position:relative; overflow:hidden; transition:transform 0.25s ease,box-shadow 0.25s ease; }
+        .card:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(180,140,200,0.35); }
+        .card::before { content:''; position:absolute; top:-50%; right:-50%; width:100%; height:100%; background:radial-gradient(circle at 100% 0%,rgba(248,180,217,0.08),transparent 60%); pointer-events:none; }
+        .card-title { font-size:1rem; font-weight:700; color:var(--text-dark); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+        .left-col { display:flex; flex-direction:column; gap:20px; }
+        .countdown-card { text-align:center; background:linear-gradient(135deg,rgba(248,180,217,0.15),rgba(201,167,235,0.15)); border:1px solid rgba(248,180,217,0.3); }
+        .countdown-number { font-size:clamp(3rem,8vw,4.5rem); font-weight:800; background:linear-gradient(135deg,var(--pink-dark),var(--lavender)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.1; display:inline-block; }
+        .countdown-number::after { content:'天'; font-size:1rem; font-weight:600; color:var(--text-light); -webkit-text-fill-color:var(--text-light); margin-left:4px; }
+        .countdown-label { font-size:0.8rem; color:var(--text-light); margin-top:4px; letter-spacing:2px; }
+        .countdown-message { margin-top:10px; font-size:0.9rem; color:var(--pink-dark); font-weight:600; }
+        .quote-card { background:linear-gradient(135deg,rgba(201,167,235,0.12),rgba(252,227,138,0.10)); border:1px solid rgba(201,167,235,0.2); }
+        .quote-text { font-size:0.95rem; line-height:1.7; color:var(--text-dark); font-style:italic; position:relative; padding:4px 8px; }
+        .quote-text::before { content:'✦'; position:absolute; top:-8px; left:-4px; font-size:0.8rem; color:var(--gold); opacity:0.6; }
+        .quote-source { margin-top:10px; font-size:0.8rem; color:var(--text-light); text-align:right; }
+        .date-display { font-size:0.85rem; color:var(--text-light); background:var(--pink-light); padding:4px 14px; border-radius:20px; white-space:nowrap; }
+        .task-item { display:flex; align-items:flex-start; gap:12px; padding:10px 8px; border-radius:12px; transition:background 0.2s; cursor:pointer; border-bottom:1px solid rgba(200,180,220,0.15); }
+        .task-item:last-child { border-bottom:none; }
+        .task-item:hover { background:rgba(248,180,217,0.1); }
+        .task-checkbox { flex-shrink:0; width:24px; height:24px; border-radius:50%; border:2px solid var(--pink); background:white; transition:all 0.3s ease; cursor:pointer; margin-top:2px; position:relative; display:flex; align-items:center; justify-content:center; }
+        .task-checkbox.checked { background:linear-gradient(135deg,var(--pink),var(--lavender)); border-color:var(--pink-dark); box-shadow:0 2px 10px rgba(248,180,217,0.4); }
+        .task-checkbox.checked::after { content:'✓'; color:white; font-weight:700; font-size:0.8rem; }
+        .task-content { flex:1; min-width:0; }
+        .task-subject { display:inline-block; font-size:0.7rem; padding:1px 10px; border-radius:10px; margin-bottom:3px; font-weight:600; letter-spacing:1px; }
+        .task-text { font-size:0.92rem; line-height:1.5; transition:all 0.3s; }
+        .task-item.done .task-text { opacity:0.45; text-decoration:line-through; }
+        .task-item.done .task-subject { opacity:0.5; }
+        .subject-politics { background:#FFE0E0; color:#C0392B; }
+        .subject-english { background:#D5E8FF; color:#2471A3; }
+        .subject-eduTheory { background:#E8D5F5; color:#7D3C98; }
+        .subject-preSchool { background:#FDEBD0; color:#D68910; }
+        .subject-childPsych { background:#D5F5E3; color:#1E8449; }
+        .subject-eduHistory { background:#F5D5E8; color:#A04000; }
+        .subject-research { background:#FCF3CF; color:#B7950B; }
+        .tasks-footer { margin-top:16px; padding-top:16px; border-top:1px solid rgba(200,180,220,0.2); }
+        .progress-info { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+        .progress-info span { font-size:0.85rem; color:var(--text-light); }
+        .progress-info .progress-percent { font-weight:700; color:var(--text-dark); }
+        .progress-bar-bg { width:100%; height:14px; background:rgba(200,180,220,0.2); border-radius:10px; overflow:hidden; }
+        .progress-bar-fill { height:100%; border-radius:10px; background:linear-gradient(90deg,var(--pink),var(--lavender),var(--pink-dark)); background-size:200% 100%; transition:width 0.6s cubic-bezier(0.4,0,0.2,1); width:0%; position:relative; }
+        .progress-bar-fill::after { content:''; position:absolute; right:0; top:50%; transform:translateY(-50%); width:6px; height:6px; background:white; border-radius:50%; box-shadow:0 0 8px rgba(255,255,255,0.8); }
+        .progress-bar-fill.animate { animation:progressGlow 2s ease-in-out infinite; }
+        @keyframes progressGlow { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+        .right-col { display:flex; flex-direction:column; gap:20px; }
+        .streak-card { text-align:center; background:linear-gradient(135deg,rgba(252,227,138,0.12),rgba(248,180,217,0.12)); }
+        .streak-number { font-size:clamp(2.4rem,6vw,3.5rem); font-weight:800; background:linear-gradient(135deg,var(--gold),var(--pink-dark)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .streak-number::after { content:'天'; font-size:1rem; font-weight:600; color:var(--text-light); -webkit-text-fill-color:var(--text-light); }
+        .streak-label { font-size:0.8rem; color:var(--text-light); margin-top:4px; }
+        .streak-badge { margin-top:8px; font-size:2rem; }
+        .weekly-chart { display:flex; justify-content:space-between; align-items:flex-end; height:100px; gap:6px; padding:8px 0; }
+        .weekly-bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end; }
+        .weekly-bar { width:100%; max-width:32px; border-radius:6px 6px 2px 2px; background:linear-gradient(180deg,var(--lavender),var(--pink)); transition:height 0.6s; min-height:2px; }
+        .weekly-bar-wrap .bar-label { font-size:0.6rem; color:var(--text-light); white-space:nowrap; }
+        .weekly-bar-wrap .bar-value { font-size:0.55rem; color:var(--text-light); font-weight:600; }
+        .weekly-bar.today { background:linear-gradient(180deg,var(--pink-dark),var(--lavender)); box-shadow:0 2px 12px rgba(248,180,217,0.5); }
+        #celebration-overlay { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; background:rgba(74,63,92,0.4); backdrop-filter:blur(6px); opacity:0; pointer-events:none; transition:opacity 0.5s; }
+        #celebration-overlay.show { opacity:1; pointer-events:all; }
+        .celebration-card { background:white; border-radius:24px; padding:40px 36px 32px; max-width:380px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(180,140,200,0.3); transform:scale(0.8) translateY(20px); transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1); position:relative; overflow:hidden; }
+        #celebration-overlay.show .celebration-card { transform:scale(1) translateY(0); }
+        .celebration-card::before { content:''; position:absolute; top:-60%; left:-60%; width:220%; height:220%; background:radial-gradient(circle at 50% 50%,rgba(248,180,217,0.1),transparent 60%); animation:celebGlow 3s ease-in-out infinite; }
+        @keyframes celebGlow { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(180deg); } }
+        .celebration-card h2 { font-size:1.5rem; color:var(--text-dark); margin-bottom:8px; position:relative; }
+        .celebration-card p { font-size:0.95rem; color:var(--text-light); margin-bottom:20px; position:relative; }
+        .celebration-card .big-emoji { font-size:3rem; display:block; margin-bottom:12px; animation:bounceEmoji 1s ease-in-out infinite; position:relative; }
+        @keyframes bounceEmoji { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-8px) scale(1.1); } }
+        .celebration-btn { background:linear-gradient(135deg,var(--pink),var(--lavender)); color:white; border:none; padding:12px 36px; border-radius:30px; font-size:1rem; font-weight:600; cursor:pointer; transition:all 0.3s; letter-spacing:1px; }
+        .celebration-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(248,180,217,0.4); }
+        .celeb-particle { position:fixed; pointer-events:none; z-index:9998; font-size:1.4rem; animation:particleFly 2.5s ease-out forwards; }
+        @keyframes particleFly { 0% { transform:translate(0,0) scale(0) rotate(0deg); opacity:1; } 20% { transform:translate(var(--tx),var(--ty)) scale(1.2) rotate(180deg); opacity:1; } 100% { transform:translate(var(--tx-end),var(--ty-end)) scale(0.3) rotate(720deg); opacity:0; } }
+        @media (max-width:1023px) { .main-grid { grid-template-columns:1fr 1fr; } .left-col { grid-column:1; } .tasks-card { grid-column:2; grid-row:1/3; } .right-col { grid-column:1/3; display:grid; grid-template-columns:1fr 1fr; gap:20px; } .weekly-chart { height:80px; } }
+        @media (max-width:767px) { .app-container { padding:12px 12px 30px; } .main-grid { grid-template-columns:1fr; gap:14px; } .left-col { grid-column:1; } .tasks-card { grid-column:1; grid-row:auto; } .right-col { grid-column:1; grid-template-columns:1fr; } .card { padding:18px 16px; } .header { padding:20px 10px 16px; } .task-item { padding:8px 6px; gap:10px; } .task-checkbox { width:28px; height:28px; } .task-text { font-size:0.88rem; } .weekly-chart { height:70px; } .countdown-number { font-size:clamp(2.6rem,12vw,3.5rem); } }
+        @media (max-width:400px) { .card { padding:14px 12px; border-radius:14px; } .task-text { font-size:0.84rem; } .task-subject { font-size:0.65rem; padding:1px 8px; } }
+        ::selection { background:var(--pink); color:white; }
+    </style>
+</head>
+<body>
+<div id="stars-container"></div>
+<div class="app-container">
+    <header class="header">
+        <h1><span class="title-stars">✨</span> <span class="highlight">小月亮</span>考研魔法之旅 <span class="title-stars">✨</span></h1>
+        <p class="subtitle">
+            <span>🌸 杨魁月</span>
+            <span class="sparkle-deco">✦</span>
+            <span>🎓 学前教育</span>
+            <span class="sparkle-deco">✦</span>
+            <span>💖 22岁</span>
+        </p>
+    </header>
+    <div class="main-grid">
+        <div class="left-col">
+            <div class="card countdown-card">
+                <div class="card-title"><span class="icon">📅</span> 考研倒计时</div>
+                <div><span class="countdown-number" id="countdown-number">0</span></div>
+                <div class="countdown-label">距离 2026 年 12 月 19 日</div>
+                <div class="countdown-message" id="countdown-message">✨ 加油，小月亮！</div>
+            </div>
+            <div class="card quote-card">
+                <div class="card-title"><span class="icon">🌟</span> 今日魔法寄语</div>
+                <div class="quote-text" id="quote-text">✨</div>
+                <div class="quote-source" id="quote-source">— 魔法少女的箴言</div>
+            </div>
+        </div>
+        <div class="tasks-card card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+                <div class="card-title" style="margin-bottom:0;"><span class="icon">📋</span> 今日学习计划</div>
+                <div class="date-display" id="date-display"></div>
+            </div>
+            <div id="task-list"></div>
+            <div class="tasks-footer">
+                <div class="progress-info">
+                    <span>今日进度</span>
+                    <span><span class="progress-percent" id="progress-percent">0%</span> (<span id="progress-done">0</span>/<span id="progress-total">0</span>)</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+            </div>
+        </div>
+        <div class="right-col">
+            <div class="card streak-card">
+                <div class="card-title"><span class="icon">🏅</span> 连续打卡</div>
+                <div><span class="streak-number" id="streak-number">0</span></div>
+                <div class="streak-label">坚持不懈，魔法渐强 ✨</div>
+                <div class="streak-badge" id="streak-badge">🌱</div>
+            </div>
+            <div class="card weekly-card">
+                <div class="card-title"><span class="icon">📊</span> 本周进度</div>
+                <div class="weekly-chart" id="weekly-chart"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="celebration-overlay">
+    <div class="celebration-card">
+        <span class="big-emoji">🌟</span>
+        <h2>🎉 今天也努力了呢！</h2>
+        <p>小月亮今天超棒的 ✨<br>魔法修炼进度 +1 💖</p>
+        <button class="celebration-btn" id="celebration-close">继续加油！💪</button>
+    </div>
+</div>
+<script>
+const EXAM_DATE = new Date(2026, 11, 19);
+const STORAGE_KEY = 'moon_study_magic';
+
+const QUOTES = [
+    {text:'魔法少女从不轻易放弃，考研路上也一样！✨',source:'小月亮魔法手册'},
+    {text:'今天的努力，是明天的魔法 ✨',source:'魔法少女修炼法则'},
+    {text:'每一个知识点，都是变强的魔法咒语 📚',source:'学前教育魔法学院'},
+    {text:'坚持到最后的人，才能变身成为最耀眼的自己 🌟',source:'考研魔法少女物语'},
+    {text:'考研就像魔法修炼，日复一日终成大器 ⚡',source:'杨魁月的魔法笔记'},
+    {text:'别怕困难，你可是要成为研究生的魔法少女！💫',source:'魔法导师寄语'},
+    {text:'每背完一个知识点，你的魔法就更强一分 ✨',source:'学前教育魔法咒语书'},
+    {text:'星光不负赶路人，时光不负有心人 🌙',source:'考研励志魔法书'},
+    {text:'今天的汗水，是未来魔法阵上最亮的星 ✦',source:'魔法少女修炼日志'},
+    {text:'坚持下去，你比想象中更强大 💪',source:'小月亮变身宣言'},
+    {text:'学前教育专业的魔法少女，要用知识守护孩子的未来 🌈',source:'学前魔法学院训言'},
+    {text:'考研不是终点，是新旅程的起点 🚀',source:'魔法少女前进吧'},
+    {text:'每一个清晨都是变身的机会，加油小月亮！☀️',source:'每日魔法播报'},
+    {text:'魔法杖指向的方向，就是你想要去的未来 ✨',source:'小月亮的目标'},
+    {text:'学习如魔法修炼，没有捷径，只有热爱与坚持 💖',source:'学前教育魔法导师'},
+    {text:'不怕慢，只怕站。魔法少女的步伐从不停止 🚶‍♀️',source:'魔法修炼格言'},
+    {text:'把每一个知识点都变成你的魔法武器 ⚔️',source:'考研魔法兵法'},
+    {text:'考研路上，你永远是自己故事里的主角 🌟',source:'魔法少女的自白'},
+    {text:'努力是看得见的魔法，坚持是最强的咒语 ✨',source:'终极魔法法则'},
+    {text:'未来的杨老师，正在为梦想积蓄魔力 🎓',source:'学前教育梦想家'},
+    {text:'乾坤未定，你我皆是黑马 🌠',source:'考研魔法预言'},
+    {text:'关关难过关关过，前路漫漫亦灿灿 ✨',source:'魔法少女的信念'},
+    {text:'披星戴月走过的路，终将繁花满地 🌸',source:'考研花路指南'},
+    {text:'那些低头苦学的日子，终会变成星星照亮未来 🌟',source:'小月亮的星空'},
+    {text:'耐心是魔法少女最强大的魔法 💖',source:'魔法修炼手册'},
+    {text:'日积月累的魔法，终将绽放最耀眼的光 ✨',source:'杨魁月的修炼日记'},
+];
+
+const SUBJECTS = {
+    politics: { name:'政治', tasks:['马原第一章唯物论选择题练习','马原第二章辩证法核心概念背诵','毛概第一章毛泽东思想知识点梳理','毛概新思想专题选择题训练','史纲近代重要历史事件时间线记忆','史纲辛亥革命章节知识点复习','思修法律基础章节选择题','思修道德修养章节重点背诵','时政热点新闻阅读与整理','马原政治经济学核心概念理解','毛概社会主义建设理论梳理','史纲党史重要会议知识点汇总'] },
+    english: { name:'英语', tasks:['考研核心词汇50个背诵+复习','英语阅读真题精读1篇（逐句分析）','英语翻译真题练习2句','英语大小作文模板背诵与仿写','完形填空真题练习1篇','长难句分析3句+翻译练习','英语阅读真题错题复盘','考研词汇真题语境记忆30词','英语新题型真题练习1篇','英语写作高级句式积累5句'] },
+    eduTheory: { name:'教育学原理', tasks:['教育与教育学发展脉络梳理','教育与社会发展关系知识点背诵','教育与人的发展理论理解与记忆','教育制度与教育目的章节复习','课程理论流派核心观点整理','教学原则与方法重点背诵','德育原理核心知识点梳理','教师与学生章节知识点背诵','教育评价相关概念理解','教育目的与价值理论辨析'] },
+    preSchool: { name:'学前教育学', tasks:['学前教育与幼儿园教育概论复习','学前教育目标与内容知识点背诵','幼儿园课程与教学活动设计复习','幼儿游戏理论与指导方法整理','幼儿园环境创设原则与策略记忆','家园共育理论与实践梳理','学前教育评价方法复习','幼儿教师专业发展知识点背诵','学前教育政策与法规章节复习','幼儿园一日活动组织与指导','区域活动设计与指导要点','学前教育史重要人物思想整理'] },
+    childPsych: { name:'儿童发展心理学', tasks:['儿童心理发展理论流派比较记忆','皮亚杰认知发展理论各阶段特征','维果斯基最近发展区理论应用','儿童语言发展阶段与特点记忆','儿童情绪与社会性发展复习','儿童认知发展经典实验整理','依恋理论类型与影响背诵','儿童道德发展阶段理论梳理','儿童游戏心理发展与指导','幼儿个性与社会性发展知识点'] },
+    eduHistory: { name:'中外教育史', tasks:['中国古代教育思想（孔子/孟子/荀子）','中国近现代教育改革重要事件记忆','西方古代教育（苏格拉底/柏拉图/亚里士多德）','西方近代教育思想（卢梭/裴斯泰洛齐/赫尔巴特）','杜威实用主义教育思想核心理解','蒙台梭利教育思想与方法整理','福禄贝尔学前教育思想梳理','中国学前教育发展史重要节点','西方教育心理学化运动代表人物','中外教育家教育思想对比分析'] },
+    research: { name:'教育研究方法', tasks:['教育研究基本过程与步骤复习','教育研究选题与文献综述方法','教育观察法的类型与实施要点','教育调查法（问卷/访谈）设计练习','教育实验研究设计类型理解','教育叙事研究与行动研究梳理','教育研究数据的收集与整理','教育研究论文撰写规范复习','教育统计基本概念理解（均值/方差/相关）','教育研究方法经典案例学习'] }
+};
+
+const DAY_SCHEDULE = {
+    0:['politics','english','eduTheory','preSchool'], 1:['politics','english','eduTheory','preSchool'],
+    2:['english','eduTheory','preSchool','childPsych'], 3:['politics','english','preSchool','eduHistory'],
+    4:['english','eduTheory','preSchool','research'], 5:['politics','english','preSchool','childPsych'],
+    6:['eduTheory','preSchool','eduHistory','research']
+};
+
+const BADGES = [
+    {min:0,emoji:'🌱',label:'萌芽魔法使'}, {min:3,emoji:'✨',label:'见习魔法使'},
+    {min:7,emoji:'⭐',label:'初级魔法使'}, {min:14,emoji:'🌟',label:'中级魔法使'},
+    {min:21,emoji:'💫',label:'高级魔法使'}, {min:30,emoji:'👑',label:'魔法大师'},
+    {min:60,emoji:'🌈',label:'传说魔法使'}, {min:100,emoji:'🌙',label:'终极魔法少女'}
+];
+
+let state = loadState();
+let todaysTasks = [];
+let celebTimeout = null;
+
+function getDefaultState() { return { completed:{} }; }
+
+function loadState() {
+    try { const r = localStorage.getItem(STORAGE_KEY); if(r){const p=JSON.parse(r);if(!p.completed)p.completed={};return p} } catch(e){}
+    return getDefaultState();
+}
+
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+
+function getDateStr(d){ const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const day=String(d.getDate()).padStart(2,'0'); return y+'-'+m+'-'+day; }
+function getTodayStr(){ return getDateStr(new Date()); }
+function getDayOfWeek(d){ return d.getDay(); }
+
+function formatDateChinese(d){
+    const w = ['日','一','二','三','四','五','六'];
+    return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+w[d.getDay()];
+}
+
+function getDateNDaysAgo(n){ const d=new Date(); d.setDate(d.getDate()-n); return d; }
+function isSameDay(d1,d2){ return getDateStr(d1)===getDateStr(d2); }
+
+function seededRandom(seed){ let s=seed; return function(){ s=(s*9301+49297)%233280; return s/233280; }; }
+
+function generateTodaysTasks(){
+    const today = new Date();
+    const dateStr = getTodayStr();
+    const dayOfWeek = getDayOfWeek(today);
+    const schedule = DAY_SCHEDULE[dayOfWeek] || DAY_SCHEDULE[1];
+    const seed = dateStr.split('-').reduce((a,n)=>a+parseInt(n),0);
+    const rng = seededRandom(seed);
+    const tasks = [];
+    let taskId = 0;
+    for(const sk of schedule){
+        const sub = SUBJECTS[sk];
+        if(!sub) continue;
+        const shuffled = [...sub.tasks].sort(()=>rng()-0.5);
+        const selected = shuffled.slice(0, 2);
+        for(const txt of selected){
+            tasks.push({id:'task_'+taskId, text:txt, subject:sub.name, subjectKey:sk});
+            taskId++;
+        }
+    }
+    tasks.sort(()=>rng()-0.5);
+    return tasks;
+}
+
+function calculateStreak(){
+    let streak = 0;
+    const todayStr = getTodayStr();
+    const todayCompleted = Object.keys(state.completed[todayStr]||{}).length;
+    const totalToday = todaysTasks.length;
+    for(let i=0; i<365; i++){
+        const d = getDateNDaysAgo(i);
+        const ds = getDateStr(d);
+        if(i===0){
+            if(totalToday>0 && todayCompleted===totalToday) streak++;
+            else break;
+        } else {
+            const dayData = state.completed[ds];
+            if(!dayData) break;
+            const cnt = Object.keys(dayData).length;
+            if(cnt>0) streak++;
+            else break;
+        }
+    }
+    return streak;
+}
+
+function getBadge(streak){ let b=BADGES[0]; for(const x of BADGES){if(streak>=x.min)b=x;} return b; }
+
+function getWeeklyData(){
+    const r = [];
+    for(let i=6; i>=0; i--){
+        const d = getDateNDaysAgo(i);
+        const ds = getDateStr(d);
+        const isToday = isSameDay(d, new Date());
+        const cnt = Object.keys(state.completed[ds]||{}).length;
+        const pct = Math.min(Math.round((cnt/12)*100), 100);
+        r.push({date:d, dateStr:ds, shortLabel:(d.getMonth()+1)+'/'+d.getDate(), isToday, completedCount:cnt, percent:pct});
+    }
+    return r;
+}
+
+function renderStars(){
+    const c = document.getElementById('stars-container');
+    const colors = ['#F8B4D9','#C9A7EB','#FCE38A','#FFB6C1','#DDA0DD'];
+    for(let i=0; i<20; i++){
+        const s = document.createElement('div');
+        s.className = 'float-star';
+        const sz = 4+Math.random()*10;
+        s.style.width=sz+'px'; s.style.height=sz+'px';
+        s.style.left=Math.random()*100+'%';
+        s.style.background=colors[i%colors.length];
+        s.style.animationDuration=(10+Math.random()*20)+'s';
+        s.style.animationDelay=(Math.random()*20)+'s';
+        s.style.opacity=0.2+Math.random()*0.4;
+        c.appendChild(s);
+    }
+}
+
+function renderCountdown(){
+    const diff = EXAM_DATE - new Date();
+    const days = Math.max(0, Math.ceil(diff/(1000*60*60*24)));
+    document.getElementById('countdown-number').textContent = days;
+    const msg = document.getElementById('countdown-message');
+    if(days===0) msg.textContent='🎉 今天是考试日！小月亮冲鸭！';
+    else if(days<=7) msg.textContent='⚡ 冲刺阶段！魔法少女全力以赴！';
+    else if(days<=30) msg.textContent='🔥 最后冲刺！加油小月亮！';
+    else if(days<=100) msg.textContent='💪 百日冲刺！每天都离梦想更近一步！';
+    else {
+        const msgs = ['✨ 稳住心态，稳步前进！','🌙 今天的努力是明天的魔法！','🌟 小月亮是最棒的魔法少女！','💖 坚持就是胜利，加油！','📚 知识就是力量，魔法渐强！','🌈 学前教育之光，由你点亮！'];
+        msg.textContent = msgs[Math.floor(Math.random()*msgs.length)];
+    }
+}
+
+function renderQuote(){
+    const q = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+    document.getElementById('quote-text').textContent = q.text;
+    document.getElementById('quote-source').textContent = '— '+q.source;
+}
+
+function renderDate(){ document.getElementById('date-display').textContent = formatDateChinese(new Date()); }
+
+function renderTasks(){
+    const container = document.getElementById('task-list');
+    const todayStr = getTodayStr();
+    const dayDone = state.completed[todayStr] || {};
+    container.innerHTML = '';
+    if(todaysTasks.length===0) todaysTasks = generateTodaysTasks();
+    let doneCount = 0;
+    for(const task of todaysTasks){
+        const isDone = dayDone[task.id]===true;
+        if(isDone) doneCount++;
+        const item = document.createElement('div');
+        item.className = 'task-item'+(isDone?' done':'');
+        item.dataset.taskId = task.id;
+        const cls = 'subject-'+task.subjectKey;
+        item.innerHTML = '<div class="task-checkbox'+(isDone?' checked':'')+'"></div><div class="task-content"><div class="task-subject '+cls+'">'+task.subject+'</div><div class="task-text">'+task.text+'</div></div>';
+        item.addEventListener('click', (function(id){return function(){toggleTask(id);};})(task.id));
+        container.appendChild(item);
+    }
+    updateProgress(doneCount, todaysTasks.length);
+}
+
+function toggleTask(taskId){
+    const todayStr = getTodayStr();
+    if(!state.completed[todayStr]) state.completed[todayStr] = {};
+    if(state.completed[todayStr][taskId]===true) delete state.completed[todayStr][taskId];
+    else state.completed[todayStr][taskId] = true;
+    saveState();
+    renderTasks();
+    renderWeeklyChart();
+    renderStreak();
+    const total = todaysTasks.length;
+    const done = Object.keys(state.completed[todayStr]||{}).length;
+    if(total>0 && done===total) triggerCelebration();
+}
+
+function updateProgress(done, total){
+    const pct = total>0 ? Math.round((done/total)*100) : 0;
+    document.getElementById('progress-percent').textContent = pct+'%';
+    document.getElementById('progress-done').textContent = done;
+    document.getElementById('progress-total').textContent = total;
+    const fill = document.getElementById('progress-fill');
+    fill.style.width = pct+'%';
+    if(pct===100) fill.classList.add('animate');
+    else fill.classList.remove('animate');
+}
+
+function renderStreak(){
+    const streak = calculateStreak();
+    const badge = getBadge(streak);
+    document.getElementById('streak-number').textContent = streak;
+    document.getElementById('streak-badge').textContent = badge.emoji;
+}
+
+function renderWeeklyChart(){
+    const c = document.getElementById('weekly-chart');
+    const data = getWeeklyData();
+    c.innerHTML = '';
+    for(const day of data){
+        const wrap = document.createElement('div');
+        wrap.className = 'weekly-bar-wrap';
+        const bar = document.createElement('div');
+        bar.className = 'weekly-bar'+(day.isToday?' today':'');
+        bar.style.height = Math.max(day.percent, 2)+'%';
+        const val = document.createElement('div');
+        val.className = 'bar-value';
+        val.textContent = day.completedCount>0 ? day.completedCount+'✓' : '';
+        const lbl = document.createElement('div');
+        lbl.className = 'bar-label';
+        lbl.textContent = day.shortLabel;
+        wrap.appendChild(bar); wrap.appendChild(val); wrap.appendChild(lbl);
+        c.appendChild(wrap);
+    }
+}
+
+function triggerCelebration(){
+    document.getElementById('celebration-overlay').classList.add('show');
+    createCelebrationParticles();
+    if(celebTimeout) clearTimeout(celebTimeout);
+    celebTimeout = setTimeout(closeCelebration, 8000);
+}
+
+function closeCelebration(){
+    document.getElementById('celebration-overlay').classList.remove('show');
+    if(celebTimeout){ clearTimeout(celebTimeout); celebTimeout=null; }
+}
+
+function createCelebrationParticles(){
+    const pts = ['🌟','✨','⭐','💫','🌸','💖','🎉','🎊','🌈','💕','🦋','🌙'];
+    for(let i=0; i<30; i++){
+        const el = document.createElement('div');
+        el.className = 'celeb-particle';
+        el.textContent = pts[i%pts.length];
+        const startX = 40+Math.random()*20;
+        const startY = 40+Math.random()*20;
+        const angle = Math.random()*360;
+        const dist = 100+Math.random()*300;
+        const tx = Math.cos(angle*Math.PI/180)*dist*0.3;
+        const ty = Math.sin(angle*Math.PI/180)*dist*0.3-100;
+        const txEnd = tx*2.5;
+        const tyEnd = ty*2.5+200;
+        el.style.left = startX+'%';
+        el.style.top = startY+'%';
+        el.style.setProperty('--tx', tx+'px');
+        el.style.setProperty('--ty', ty+'px');
+        el.style.setProperty('--tx-end', txEnd+'px');
+        el.style.setProperty('--ty-end', tyEnd+'px');
+        el.style.fontSize = (1+Math.random()*1.5)+'rem';
+        el.style.animationDuration = (2+Math.random()*1.5)+'s';
+        el.style.animationDelay = (Math.random()*0.5)+'s';
+        document.body.appendChild(el);
+        setTimeout(()=>{if(el.parentNode) el.parentNode.removeChild(el);}, 4000);
+    }
+}
+
+function init(){
+    renderStars();
+    renderDate();
+    renderCountdown();
+    renderQuote();
+    renderTasks();
+    renderWeeklyChart();
+    renderStreak();
+    document.getElementById('celebration-close').addEventListener('click', closeCelebration);
+    document.getElementById('celebration-overlay').addEventListener('click', function(e){if(e.target===e.currentTarget) closeCelebration();});
+    setInterval(renderCountdown, 60000);
+}
+
+todaysTasks = generateTodaysTasks();
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
+
+
