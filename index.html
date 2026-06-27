@@ -218,10 +218,11 @@ function getWN(){return wn(new Date())}
 let vOn=true,vBusy=false;
 function tgV(){vOn=!vOn;const e=document.getElementById("voice-toggle");e.textContent=vOn?"🔊 已开启":"🔇 已关闭";e.className="voice-toggle"+(vOn?" on":"");document.getElementById("voice-status").textContent=vOn?"🎤 晓晓 ready":"🔇 已静音"}
 async function spT(t){if(!vOn||vBusy||!t)return;vBusy=true;
-try{const r=await fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});
-if(!r.ok)throw Error("fail");const b=await r.blob(),u=URL.createObjectURL(b),a=new Audio(u);
-a.onended=()=>{URL.revokeObjectURL(u);vBusy=false};a.onerror=()=>{vBusy=false};await a.play()
-}catch(e){vBusy=false}}
+try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=1.12;
+const vl=window.speechSynthesis.getVoices();const cv=vl.find(x=>x.lang.startsWith("zh")&&(x.name.includes("Xiaoxiao")||x.name.includes("Yaoyao")||x.name.includes("Xiaoyi")))||vl.find(x=>x.lang.startsWith("zh"));
+if(cv)u.voice=cv;u.onend=()=>{vBusy=false};u.onerror=()=>{vBusy=false};window.speechSynthesis.speak(u);
+}catch(e){vBusy=false;
+try{const r=await fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});if(!r.ok)throw Error();const b=await r.blob(),a=new Audio(URL.createObjectURL(b));a.onended=()=>{vBusy=false};a.onerror=()=>{vBusy=false};await a.play()}catch(e2){vBusy=false}}}
 
 // AI ENGINE
 const AI = {study:[
