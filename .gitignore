@@ -1,0 +1,9 @@
+﻿node_modules/
+.vs/
+server_out.txt
+server_err.txt
+.DS_Store
+Thumbs.db
+*.log
+gen.js
+gen2.js

@@ -1,534 +1,442 @@
-﻿<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>✨ 小月亮考研魔法之旅 ✨</title>
-<style>
-:root{--pink:#F8B4D9;--pink-dark:#E891B8;--pink-light:#FFE4F0;--lavender:#C9A7EB;--lavender-light:#E8D5F5;--lavender-dark:#A882D4;--gold:#FCE38A;--gold-light:#FFF3C4;--text-dark:#4A3F5C;--text-light:#7A6F90;--card-bg:rgba(255,255,255,0.88);--shadow-color:rgba(180,140,200,0.25);--radius:18px}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>✨ 小月亮考研魔法之旅 v2 ✨</title><style>:root{--pink:#F8B4D9;--pink-dark:#E891B8;--pink-light:#FFE4F0;--lavender:#C9A7EB}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#FFF0F5 0%,#F5E6FF 30%,#FFF0F5 60%,#F0E6FF 100%);background-attachment:fixed;min-height:100vh;color:var(--text-dark);overflow-x:hidden;position:relative}
+body{font-family:"PingFang SC",sans-serif;background:linear-gradient(135deg,#FFF0F5,#F5E6FF,#FFF0F5,#F0E6FF);min-height:100vh;color:#4A3F5C;position:relative}
 #stars-container{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.float-star{position:absolute;border-radius:50%;animation:floatStar linear infinite;opacity:0.5}
-@keyframes floatStar{0%{transform:translateY(110vh) rotate(0deg) scale(0);opacity:0}10%{opacity:0.6}90%{opacity:0.6}100%{transform:translateY(-10vh) rotate(720deg) scale(1);opacity:0}}
-.app-container{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:16px 16px 40px}
-.header{text-align:center;padding:20px 16px 16px;margin-bottom:16px;position:relative;background:var(--card-bg);backdrop-filter:blur(12px);border-radius:var(--radius);box-shadow:0 6px 30px var(--shadow-color);border:1px solid rgba(255,255,255,0.6)}
-.header h1{font-size:clamp(1.3rem,4vw,2.2rem);color:var(--text-dark);letter-spacing:1px}
-.header h1 .highlight{background:linear-gradient(135deg,var(--pink-dark),var(--lavender));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.header .subtitle{margin-top:4px;font-size:clamp(0.8rem,2vw,1rem);color:var(--text-light)}
-.header-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px;font-size:0.85rem;color:var(--text-light)}
-.header-meta .meta-item{display:flex;align-items:center;gap:4px;padding:4px 12px;background:rgba(248,180,217,0.1);border-radius:20px}
-.header-meta .meta-item .value{font-weight:700;color:var(--text-dark)}
-.checkin-status{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:20px;font-weight:600;font-size:0.8rem}
-.checkin-status.ontime{background:#E8F5E9;color:#27AE60}
-.checkin-status.late{background:#FDEDEC;color:#E74C3C}
-.checkin-status.pending{background:#FEF9E7;color:#F39C12}
+.float-star{position:absolute;border-radius:50%;animation:floatStar linear infinite;opacity:.5}
+@keyframes floatStar{0%{transform:translateY(110vh)rotate(0deg)scale(0);opacity:0}10%{opacity:.6}90%{opacity:.6}100%{transform:translateY(-10vh)rotate(720deg)scale(1);opacity:0}}
+.app-container{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:16px}
+.header{text-align:center;padding:20px 16px;margin-bottom:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:18px;box-shadow:0 6px 30px rgba(180,140,200,.25)}
+.header h1 .highlight{background:linear-gradient(135deg,#E891B8,#C9A7EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px;font-size:.85rem;color:#7A6F90}
+.header-meta .meta-item{display:flex;align-items:center;gap:4px;padding:4px 12px;background:rgba(248,180,217,.1);border-radius:20px}
+#greeting-banner{padding:8px 16px;margin:0 0 12px;border-radius:12px;font-size:.9rem;text-align:center;background:linear-gradient(135deg,rgba(248,180,217,.15),rgba(201,167,235,.15));border:1px dashed #F8B4D9}
+.voice-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:.8rem}
+.voice-toggle{cursor:pointer;padding:4px 14px;border-radius:12px;border:1px solid #F8B4D9;background:white;font-size:.78rem;display:flex;align-items:center;gap:4px;color:#4A3F5C}
+.voice-toggle.on{background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;border-color:transparent}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:18px;padding:18px 16px;box-shadow:0 6px 30px rgba(180,140,200,.25)}
+.card-title{font-size:.95rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .main-grid{display:grid;grid-template-columns:320px 1fr 300px;gap:16px;align-items:start}
-.card{background:var(--card-bg);backdrop-filter:blur(12px);border-radius:var(--radius);padding:18px 16px;box-shadow:0 6px 30px var(--shadow-color);border:1px solid rgba(255,255,255,0.6);position:relative;overflow:hidden;transition:transform 0.2s ease,box-shadow 0.2s ease}
-.card:hover{transform:translateY(-1px);box-shadow:0 8px 40px rgba(180,140,200,0.3)}
-.card-title{font-size:0.95rem;font-weight:700;color:var(--text-dark);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.card-title .badge{font-size:0.65rem;padding:1px 8px;border-radius:8px;background:var(--pink-light);color:var(--pink-dark)}
-.schedule-scroll{max-height:620px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--pink) transparent;padding-right:4px}
-.schedule-scroll::-webkit-scrollbar{width:4px}
-.schedule-scroll::-webkit-scrollbar-thumb{background:var(--pink);border-radius:4px}
-.slot{display:flex;align-items:flex-start;gap:8px;padding:8px 6px;border-radius:10px;cursor:pointer;transition:all 0.2s;position:relative;margin-bottom:2px}
-.slot:hover{background:rgba(248,180,217,0.08)}
-.slot.done{opacity:0.55}
-.slot.break{opacity:0.5;cursor:default}
-.slot.break:hover{background:transparent}
-.slot-current{background:rgba(248,180,217,0.12) !important;border-left:3px solid var(--pink-dark) !important}
-.slot-time{font-size:0.7rem;color:var(--text-light);white-space:nowrap;width:52px;flex-shrink:0;padding-top:2px;font-weight:600}
-.slot-cb{flex-shrink:0;width:20px;height:20px;border-radius:50%;border:2px solid var(--pink);background:white;transition:all 0.3s;display:flex;align-items:center;justify-content:center;margin-top:1px;font-size:0.6rem;color:transparent}
-.slot-cb.checked{background:linear-gradient(135deg,var(--pink),var(--lavender));border-color:var(--pink-dark);color:white}
-.slot-cb.break{display:none}
-.slot-info{flex:1;min-width:0}
-.slot-subject{font-size:0.7rem;font-weight:700}
-.slot-label{font-size:0.78rem;color:var(--text-dark);line-height:1.3}
-.slot-detail{font-size:0.65rem;color:var(--text-light);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.subject-tag{display:inline-block;font-size:0.6rem;padding:0 6px;border-radius:6px;margin-right:4px;font-weight:600}
-.tag-politics{background:#FFE0E0;color:#C0392B}
-.tag-english{background:#D5E8FF;color:#2471A3}
-.tag-edu333{background:#E8D5F5;color:#7D3C98}
-.tag-politics806{background:#FDEBD0;color:#D68910}
-.task-cards{display:flex;flex-direction:column;gap:10px}
-.subject-card{border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,0.5);background:rgba(255,255,255,0.5);transition:all 0.2s}
-.subject-card.done{opacity:0.5}
-.subject-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.subject-card-name{font-weight:700;font-size:0.9rem;display:flex;align-items:center;gap:6px}
-.subject-card-time{font-size:0.7rem;color:var(--text-light)}
-.subject-card-detail{font-size:0.82rem;line-height:1.6;color:var(--text-dark)}
-.word-tracker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.word-item{text-align:center;padding:10px;border-radius:12px;background:rgba(255,255,255,0.5)}
-.word-item .num{font-size:1.6rem;font-weight:800;color:var(--text-dark);line-height:1}
-.word-item .num.done{color:#27AE60}
-.word-item .label{font-size:0.7rem;color:var(--text-light);margin-top:4px}
-.word-btn{font-size:0.7rem;padding:2px 12px;border:none;border-radius:10px;cursor:pointer;margin-top:4px;transition:all 0.2s}
-.word-btn.done{background:#E8F5E9;color:#27AE60}
-.word-btn.pending{background:var(--pink-light);color:var(--pink-dark)}
-.word-btn.pending:hover{background:var(--pink);color:white}
-.stats-gauge{text-align:center;padding:8px 0}
-.gauge-ring{width:80px;height:80px;border-radius:50%;background:conic-gradient(var(--lavender) var(--pct,0%),rgba(200,180,220,0.2) 0);display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative}
-.gauge-ring-inner{width:56px;height:56px;border-radius:50%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gauge-ring-inner .num{font-size:1.1rem;font-weight:800;color:var(--text-dark);line-height:1.2}
-.gauge-ring-inner .unit{font-size:0.55rem;color:var(--text-light)}
-.gauge-label{font-size:0.7rem;color:var(--text-light);margin-top:4px}
-.donut-chart{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
-.donut-item{display:flex;align-items:center;gap:4px;font-size:0.65rem;color:var(--text-light)}
-.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.countdown-big{text-align:center;padding:6px}
-.countdown-big .num{font-size:clamp(2rem,5vw,3rem);font-weight:800;background:linear-gradient(135deg,var(--pink-dark),var(--lavender));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block}
-.countdown-big .unit{font-size:0.85rem;color:var(--text-light);-webkit-text-fill-color:var(--text-light)}
-.countdown-big .msg{font-size:0.75rem;color:var(--pink-dark);margin-top:2px}
-.heatmap{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:8px}
-.heat-cell{width:12px;height:12px;border-radius:3px;transition:all 0.2s}
-.heat-cell.l0{background:rgba(200,180,220,0.1)}
-.heat-cell.l1{background:rgba(248,180,217,0.25)}
-.heat-cell.l2{background:rgba(248,180,217,0.45)}
-.heat-cell.l3{background:rgba(201,167,235,0.5)}
-.heat-cell.l4{background:rgba(201,167,235,0.75)}
-.heat-cell.today{border:1.5px solid var(--pink-dark)}
-.heat-label{font-size:0.55rem;color:var(--text-light);text-align:center;margin-top:4px}
-.streak-box{text-align:center;padding:6px}
-.streak-box .num{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;background:linear-gradient(135deg,var(--gold),var(--pink-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.streak-box .num::after{content:"\5929";font-size:0.85rem;color:var(--text-light);-webkit-text-fill-color:var(--text-light)}
-.streak-box .badge-emoji{font-size:1.6rem;margin-top:2px}
-.streak-box .badge-name{font-size:0.7rem;color:var(--text-light);margin-top:2px}
-.scorn-bar{position:fixed;top:0;left:0;right:0;z-index:9998;padding:12px 20px;text-align:center;font-size:0.95rem;font-weight:600;animation:slideDown 0.4s ease;display:none;background:linear-gradient(135deg,#FDEDEC,#FADBD8);color:#C0392B;border-bottom:2px solid rgba(192,57,43,0.2)}
-.scorn-bar.success{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);color:#27AE60;border-bottom-color:rgba(39,174,96,0.2)}
-@keyframes slideDown{0%{transform:translateY(-100%)}100%{transform:translateY(0)}}
-.quiz-overlay{position:fixed;inset:0;z-index:9997;display:flex;align-items:center;justify-content:center;background:rgba(74,63,92,0.5);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity 0.4s}
-.quiz-overlay.show{opacity:1;pointer-events:all}
-.quiz-card{background:white;border-radius:24px;padding:28px 24px;max-width:500px;width:92%;box-shadow:0 20px 60px rgba(180,140,200,0.3);transform:scale(0.85) translateY(20px);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);max-height:80vh;overflow-y:auto}
-.quiz-overlay.show .quiz-card{transform:scale(1) translateY(0)}
-.quiz-title{font-size:1.2rem;font-weight:700;margin-bottom:16px;text-align:center}
-.quiz-question{padding:12px;margin-bottom:8px;border-radius:12px;background:rgba(248,180,217,0.06);border:1px solid rgba(248,180,217,0.15)}
-.quiz-q-text{font-size:0.9rem;font-weight:600;margin-bottom:6px;line-height:1.5}
-.quiz-result{text-align:center;padding:16px}
-.quiz-score{font-size:3rem;font-weight:800;background:linear-gradient(135deg,var(--pink-dark),var(--lavender));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.quiz-score-label{font-size:0.9rem;color:var(--text-light);margin-top:4px}
-.quiz-encourage{font-size:1rem;margin-top:8px;color:var(--text-dark)}
-.quiz-btn{display:block;margin:12px auto 0;padding:8px 24px;border:none;border-radius:20px;background:linear-gradient(135deg,var(--pink),var(--lavender));color:white;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.2s}
-.quiz-btn:hover{transform:scale(1.05)}
-#celebration-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(74,63,92,0.4);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity 0.5s}
-#celebration-overlay.show{opacity:1;pointer-events:all}
-.celebration-card{background:white;border-radius:24px;padding:32px 28px;max-width:360px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(180,140,200,0.3);transform:scale(0.8) translateY(20px);transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1)}
-#celebration-overlay.show .celebration-card{transform:scale(1) translateY(0)}
-.celeb-particle{position:fixed;pointer-events:none;z-index:10000;animation:particleFly 3s ease-out forwards}
-@keyframes particleFly{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}50%{opacity:0.8;transform:translate(var(--tx),var(--ty)) scale(1.2) rotate(180deg)}100%{opacity:0;transform:translate(var(--tx-end),var(--ty-end)) scale(0.5) rotate(360deg)}}
-@media(max-width:1100px){.main-grid{grid-template-columns:280px 1fr 240px;gap:12px}}
-@media(max-width:900px){.main-grid{grid-template-columns:1fr;gap:14px}}
-@media(max-width:500px){.app-container{padding:10px 8px}.header{padding:14px 10px}.card{padding:14px 10px}.schedule-scroll{max-height:400px}}
-</style>
-</head>
-<body>
-<div id="stars-container"></div>
-<div id="scorn-bar" class="scorn-bar" style="display:none"></div>
-<div class="app-container">
-<header class="header">
-  <h1>✨ <span class="highlight">小月亮考研魔法之旅</span> ✨</h1>
-  <div class="subtitle">🎯 目标 380 分 · 📚 学前教育 · 💪 中学思政</div>
-  <div class="header-meta">
-    <span class="meta-item" id="date-display">📅 --</span>
-    <span class="meta-item">🕐 <span class="value" id="clock-display">--:--</span></span>
-    <span class="meta-item" id="checkin-display"><span class="checkin-status pending">⏳ 签到等待中</span></span>
-  </div>
-</header>
-<div class="main-grid">
-  <div class="card"><div class="card-title">⏰ 今日课表 <span class="badge" id="today-type">📚 学习日</span></div><div class="schedule-scroll" id="schedule-list"></div></div>
-  <div class="card"><div class="card-title">📋 今日学习内容</div><div id="tasks-container"><div class="task-cards" id="subject-cards"></div></div>
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(200,180,220,0.2)">
-      <div style="font-size:0.85rem;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center"><span>📖 英语单词</span><span style="font-size:0.7rem;color:var(--text-light);font-weight:400">复习 <span id="word-review-count">0</span>/300 · 新学 <span id="word-new-count">0</span>/100</span></div>
-      <div class="word-tracker">
-        <div class="word-item"><div class="num" id="word-review-num">0</div><div class="label">📖 复习 300 词</div><div class="sub-label">快速过高频词汇</div><button class="word-btn pending" id="word-review-btn" onclick="toggleWordReview()">✓ 标记完成</button></div>
-        <div class="word-item"><div class="num" id="word-new-num">0</div><div class="label">✨ 新学 100 词</div><div class="sub-label">当日新词背诵</div><button class="word-btn pending" id="word-new-btn" onclick="toggleWordNew()">✓ 标记完成</button></div>
-      </div>
-    </div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:14px">
-    <div class="card countdown-big"><div class="num" id="countdown-number">--</div><div class="unit">天</div><div class="msg" id="countdown-msg">✨ 稳住心态稳步前进！</div><div style="margin-top:6px;font-size:0.7rem;color:var(--text-light)">目标: 2026-12-19 · 380分</div></div>
-    <div class="card stats-gauge"><div class="gauge-ring" id="study-gauge"><div class="gauge-ring-inner"><div class="num" id="study-hours-num">0</div><div class="unit">小时</div></div></div><div class="gauge-label">📊 今日已学习</div><div class="donut-chart" id="subject-distribution"></div></div>
-    <div class="card"><div class="card-title">📅 本月学习</div><div id="heatmap-container"><div class="heatmap" id="heatmap-grid"></div><div class="heat-label">颜色越深学习越努力 🌱</div></div></div>
-    <div class="card streak-box"><div class="num" id="streak-number">0</div><div class="badge-emoji" id="streak-badge">🌱</div><div class="badge-name" id="streak-badge-name">萌芽魔法使</div><div style="margin-top:4px;font-size:0.65rem;color:var(--text-light)">连续打卡天数</div></div>
-  </div>
-</div></div>
-<div class="quiz-overlay" id="quiz-overlay"><div class="quiz-card" id="quiz-card"></div></div>
-<div id="celebration-overlay"><div class="celebration-card"><div style="font-size:3rem;margin-bottom:8px">🎉✨🌟</div><div style="font-size:1.2rem;font-weight:700;color:var(--text-dark);margin-bottom:4px">太棒了小月亮！</div><div style="font-size:0.9rem;color:var(--text-light);line-height:1.6">今天的任务全部完成！<br>你离梦想又近了一步 🌙</div><button class="quiz-btn" onclick="closeCelebration()" style="margin-top:16px">继续加油 💪</button></div></div>
+.task-block{margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.5)}
+.task-block-header{padding:10px 14px;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:space-between}
+.task-block.morning .task-block-header{background:linear-gradient(135deg,#FFF3E0,#FFE0B2)}
+.task-block.afternoon .task-block-header{background:linear-gradient(135deg,#E8F5E9,#C8E6C9)}
+.task-block.evening .task-block-header{background:linear-gradient(135deg,#E3F2FD,#BBDEFB)}
+.task-block.rest .task-block-header{background:linear-gradient(135deg,#F3E5F5,#E1BEE7)}
+.task-block-content{padding:4px 0;background:rgba(255,255,255,.5)}
+.task-item{display:flex;align-items:center;gap:8px;padding:8px 14px;cursor:grab;border-left:3px solid transparent}
+.task-item:hover{background:rgba(248,180,217,.08)}
+.task-item.done{opacity:.5}.task-item.done .task-label{text-decoration:line-through}
+.task-item.dragging{opacity:.4}.task-item.drag-over{border-left-color:#C9A7EB;background:rgba(201,167,235,.1)}
+.task-cb{width:20px;height:20px;border-radius:50%;border:2px solid #F8B4D9;background:white;display:flex;align-items:center;justify-content:center;font-size:.55rem;cursor:pointer;flex-shrink:0}
+.task-cb.checked{background:linear-gradient(135deg,#F8B4D9,#C9A7EB);border-color:#E891B8;color:white}
+.task-label{flex:1;font-size:.8rem;line-height:1.3}
+.task-subject{display:inline-block;font-size:.6rem;padding:0 6px;border-radius:6px;margin-right:4px;font-weight:600}
+.tag-english{background:#D5E8FF;color:#2471A3}.tag-edu333{background:#FFF3CD;color:#B8860B}
+.tag-politics{background:#FFE0E0;color:#C0392B}.tag-poli806{background:#E8DAEF;color:#6C3483}
+.task-rest-btn{font-size:.75rem;padding:4px 14px;border-radius:10px;border:1px solid #C9A7EB;background:white;cursor:pointer}
+.task-rest-btn.done{background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;border-color:transparent}
+.progress-bar{height:8px;border-radius:4px;background:rgba(248,180,217,.2);overflow:hidden;margin:8px 0}
+.progress-bar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#F8B4D9,#C9A7EB);transition:width .5s;width:0%}
+.week-chart .day-bar .bar{width:28px;height:40px;border-radius:6px;background:rgba(248,180,217,.15);position:relative;overflow:hidden}
+.week-chart .day-bar .bar .fill-bar{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,#F8B4D9,#C9A7EB);border-radius:6px 6px 0 0;transition:height .5s;height:0%}
+.chat-toggle-btn{position:fixed;bottom:24px;right:24px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);border:none;color:white;font-size:1.3rem;cursor:pointer;z-index:100;box-shadow:0 4px 20px rgba(180,140,200,.4)}
+.chat-panel{position:fixed;bottom:90px;right:24px;width:380px;height:520px;border-radius:18px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);box-shadow:0 8px 40px rgba(180,140,200,.25);z-index:99;display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:.8rem;line-height:1.5;word-break:break-word}
+.chat-msg.user{background:linear-gradient(135deg,#FFE4F0,#E8D5F5);align-self:flex-end}
+.chat-msg.ai{background:white;align-self:flex-start;border:1px solid rgba(201,167,235,.15)}
+.toast-container{position:fixed;top:20px;right:20px;z-index:200}
+.toast{padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 4px 20px rgba(180,140,200,.25);font-size:.85rem;max-width:360px;margin-bottom:8px}
+.toast.encourage{border-left:4px solid #27AE60}.toast.toxic{border-left:4px solid #E74C3C}.toast.rest{border-left:4px solid #C9A7EB}
+.overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.3)}
+.overlay.show{display:flex}.overlay-content{background:rgba(255,255,255,.88);border-radius:18px;padding:30px;max-width:420px;text-align:center}
+.celeb-particle{position:fixed;pointer-events:none;z-index:1001;animation:celebFloat 3s ease-out forwards}
+@keyframes celebFloat{0%{transform:translate(0,0)scale(1);opacity:1}100%{transform:translate(var(--tx-end),var(--ty-end))scale(0);opacity:0}}
+.motivation-box{padding:12px;border-radius:12px;background:linear-gradient(135deg,rgba(248,180,217,.1),rgba(201,167,235,.1));font-size:.78rem;font-style:italic;text-align:center;color:#7A6F90}
+.subject-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:1024px){.main-grid{grid-template-columns:1fr;max-width:600px;margin:0 auto}.chat-panel{width:calc(100vw-32px);right:16px;bottom:80px}}
+@media(max-width:500px){.app-container{padding:10px 8px}}</style></head><body><div id="stars-container"></div><div class="toast-container" id="toast-container"></div><div class="app-container"><div class="header"><div id="greeting-banner">✨ 加载中...</div><h1>✨ <span class="highlight">小月亮考研魔法之旅</span> ✨</h1><div class="subtitle" id="daily-quote">🌸 今天也要加油呀~</div><div class="voice-bar">语音 <span class="voice-toggle on" id="voice-toggle">🔊 已开启</span><span class="voice-status" id="voice-status">🎤 晓晓 ready</span><span style="font-size:.7rem;color:#7A6F90;cursor:pointer" id="voice-test">试听</span></div><div class="header-meta"><span class="meta-item">📅 <span id="date-display"></span></span><span class="meta-item">⏰ <span id="clock-display"></span></span><span class="meta-item">🔥 连续 <span class="value" id="streak-display">0</span> 天</span><span class="meta-item">🏆 <span class="value" id="badge-display">🌱</span></span><span class="meta-item">📆 <span id="countdown-display">考研倒计时</span></span></div></div><div class="main-grid"><div class="card" style="grid-column:1"><div class="card-title">📋 今日任务 <span class="badge" id="today-progress">0/0</span></div><div id="task-blocks-container"></div></div><div style="grid-column:2"><div class="card"><div class="card-title">📊 今日进度</div><div class="progress-bar"><div class="fill" id="progress-fill"></div></div><div style="display:flex;justify-content:space-between;font-size:.75rem;color:#7A6F90"><span id="progress-text">0% 完成</span><span id="progress-count">0/0 任务</span></div></div><div class="card" style="margin-top:12px"><div class="card-title">📈 本周学习</div><div class="week-chart" id="week-chart"></div></div><div class="card" style="margin-top:12px"><div class="card-title">📚 学科分布</div><div id="subject-distribution"></div></div><div class="motivation-box" id="motivation-box">💫 梦想不会发光，发光的是追梦的你。</div></div><div style="grid-column:3"><div class="card"><div class="card-title">🎯 排行榜</div><div id="ranking-info" style="font-size:.78rem;color:#7A6F90"></div></div><div class="card" style="margin-top:12px"><div class="card-title">📖 今日学习内容</div><div id="subject-cards"></div></div><div class="card" style="margin-top:12px"><div class="card-title">📝 周考核</div><div id="quiz-status" style="font-size:.75rem;color:#7A6F90;text-align:center;padding:8px">周日8:30开放考核</div></div></div></div></div><button class="chat-toggle-btn" id="chat-toggle">💬<span class="unread-dot" id="chat-unread" style="position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#E74C3C;border:2px solid white;display:none"></span></button><div class="chat-panel" id="chat-panel"><div class="chat-header" style="padding:12px 16px;background:linear-gradient(135deg,#FFE4F0,#E8D5F5);display:flex;align-items:center;justify-content:space-between;flex-shrink:0"><span style="font-weight:700;font-size:.9rem">💬 小月亮AI助手</span><button class="chat-close" id="chat-close" style="background:none;border:none;font-size:1.1rem;cursor:pointer;color:#7A6F90">✕</button></div><div class="chat-messages" id="chat-messages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:rgba(248,180,217,.03)"><div class="chat-msg ai" style="max-width:85%;padding:8px 12px;border-radius:12px;font-size:.8rem;background:white;align-self:flex-start;border:1px solid rgba(201,167,235,.15)">🌸 你好呀~我是小月亮的学习助手！有什么考研问题尽管问我哦~</div></div><div class="chat-typing" id="chat-typing" style="padding:8px 12px;font-size:.75rem;color:#7A6F90;display:none;align-self:flex-start">💭 小月亮正在思考...</div><div class="chat-quick-questions" id="chat-quick" style="display:flex;flex-wrap:wrap;gap:4px;padding:6px 12px;border-top:1px solid rgba(201,167,235,.1)"><button class="chat-quick-btn" id="cq0">今天学什么？</button><button class="chat-quick-btn" id="cq1">学不动了😭</button><button class="chat-quick-btn" id="cq2">给点鼓励！</button><button class="chat-quick-btn" id="cq3">知识点测试</button></div><div class="chat-input-area" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(201,167,235,.15);background:white;border-radius:0 0 18px 18px"><input class="chat-input" id="chat-input" placeholder="输入消息，按 Enter 发送..." style="flex:1;border:1px solid rgba(201,167,235,.25);border-radius:10px;padding:8px 12px;font-size:.8rem;outline:none;background:#FFE4F0"><button class="chat-send" id="chat-send" style="padding:8px 16px;border-radius:10px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;font-size:.8rem;cursor:pointer">发送</button></div></div><div class="overlay" id="celebration-overlay"><div class="overlay-content"><span style="font-size:3rem;display:block;margin-bottom:10px" id="celeb-icon">🎉</span><div style="font-size:1rem;line-height:1.6;margin-bottom:16px" id="celeb-text">太棒了！全部完成！</div><div style="font-size:.85rem;color:#7A6F90;margin-bottom:16px" id="celeb-sub">🌟 你是最闪亮的小月亮！</div><button class="overlay-btn" id="celeb-close" style="padding:8px 24px;border-radius:12px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;font-size:.9rem;cursor:pointer">🥳 继续加油！</button></div></div><div class="quiz-overlay" id="quiz-overlay" style="position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.3)"><div class="quiz-card" id="quiz-content" style="background:rgba(255,255,255,.88);border-radius:18px;padding:24px;max-width:500px;width:90%"></div></div>
 <script>
-const EXAM=new Date(2026,11,19),SCORE=380;
-const BADGES=[
-  {min:0,emoji:"🌱",name:"萌芽魔法使"},{min:3,emoji:"✨",name:"见习魔法使"},{min:7,emoji:"⭐",name:"初级魔法使"},
-  {min:14,emoji:"🌟",name:"中级魔法使"},{min:21,emoji:"💫",name:"高级魔法使"},{min:30,emoji:"👑",name:"魔法大师"},
-  {min:60,emoji:"🌈",name:"传说魔法使"},{min:100,emoji:"🌙",name:"终极魔法少女"}];
-const SUBJ=[{id:"english",name:"英二",tag:"tag-english",color:"#2471A3",icon:"📖"},{id:"edu333",name:"教育综合333",tag:"tag-edu333",color:"#7D3C98",icon:"📚"},{id:"politics",name:"政治",tag:"tag-politics",color:"#C0392B",icon:"🏛️"},{id:"poli806",name:"学科思政806",tag:"tag-politics806",color:"#D68910",icon:"🎯"}];
-const WDAY=[
-  {id:"a",start:"08:00",end:"08:30",sub:"english",label:"晨间单词复习",detail:"快速过300个考研核心词汇",type:"study"},
-  {id:"b",start:"08:30",end:"10:00",sub:"edu333",label:"教育综合深度学习",detail:"今日章节内容精讲",type:"study"},
-  {id:"c",start:"10:00",end:"10:15",sub:null,label:"☕ 休息",detail:"站起来活动活动~",type:"break"},
-  {id:"d",start:"10:15",end:"12:00",sub:"english",label:"英语强化训练",detail:"阅读/翻译/新题型+新学100词",type:"study"},
-  {id:"e",start:"12:00",end:"14:00",sub:null,label:"🍚 午休",detail:"好好吃饭补充能量",type:"break"},
-  {id:"f",start:"14:00",end:"15:30",sub:"politics",label:"政治系统学习",detail:"马原/毛中特/史纲/思修轮转",type:"study"},
-  {id:"g",start:"15:30",end:"15:45",sub:null,label:"☕ 休息",detail:"起来走走眺望远方",type:"break"},
-  {id:"h",start:"15:45",end:"17:30",sub:"poli806",label:"学科思政806",detail:"中学思政教学论/教学设计/教材分析",type:"study"},
-  {id:"i",start:"17:30",end:"19:00",sub:null,label:"🥗 晚餐休息",detail:"好好休息一下~",type:"break"},
-  {id:"j",start:"19:00",end:"20:00",sub:"edu333",label:"教育综合复盘",detail:"今日内容梳理+错题回顾",type:"study"},
-  {id:"k",start:"20:00",end:"20:30",sub:"english",label:"单词终极复习",detail:"新学100词快速过一遍",type:"study"},
-  {id:"l",start:"20:30",end:"21:00",sub:null,label:"📅 明日计划",detail:"整理资料预习明日内容",type:"break"}];
-const SUNDAY=[
-  {id:"a",start:"08:00",end:"08:30",sub:"english",label:"晨间单词复习",detail:"快速过300个考研核心词汇",type:"study"},
-  {id:"qz",start:"08:30",end:"10:00",sub:null,label:"🎯 本周考核",detail:"四科随机抽题自测",type:"quiz"},
-  {id:"fr",start:"10:00",end:"23:59",sub:null,label:"🎉 自由休息",detail:"辛苦一周了好好放松吧!",type:"break"}];
-const WC={english:[
-  {main:"📖 阅读理解·细节理解题",focus:"List 1-100: 定位关键词+同义替换+2篇真题"},
-  {main:"📖 阅读理解·主旨大意题",focus:"List 101-200: 首尾段+转折词+main idea"},
-  {main:"📖 阅读理解·推理判断题",focus:"List 201-300: 隐含推断+作者态度+迷惑选项"},
-  {main:"📖 阅读理解·词义猜测题",focus:"List 301-400: 上下文线索+词根词缀"},
-  {main:"📝 英译中翻译专项",focus:"List 401-500: 长难句断句+语序调整"},
-  {main:"📝 中译英翻译专项",focus:"List 501-600: 主谓结构+时态一致"},
-  {main:"✍️ 小作文模板训练",focus:"List 601-700: 书信/通知/备忘录"},
-  {main:"✍️ 大作文框架训练",focus:"List 701-800: 图表/图画作文结构"},
-  {main:"📖 完形填空专项",focus:"List 1-100 第二轮: 上下文逻辑+固定搭配"},
-  {main:"📖 新题型专项训练",focus:"List 101-200 第二轮: 七选五/排序"},
-  {main:"📝 翻译+写作综合",focus:"List 201-300 第二轮: 限时混合训练"},
-  {main:"📖 全真模拟(阅读4篇+完形)",focus:"List 301-400 第二轮: 限时70min+精讲"}],
+// CONFIG
+const BLOCKS = [
+  {id:"morning",label:"🌅 上午学习区",icon:"🌅",time:"~12:00",color:"morning",startHour:5,endHour:12,isRest:false},
+  {id:"lunch",label:"🍚 午休时间",icon:"🍚",time:"12:00-14:00",color:"rest",startHour:12,endHour:14,isRest:true},
+  {id:"afternoon",label:"🌤 下午学习区",icon:"🌤",time:"14:00~18:00",color:"afternoon",startHour:14,endHour:18,isRest:false},
+  {id:"dinner",label:"🥗 晚餐休息",icon:"🥗",time:"18:00-20:00",color:"rest",startHour:18,endHour:20,isRest:true},
+  {id:"evening",label:"🌙 晚间学习区",icon:"🌙",time:"20:00~",color:"evening",startHour:20,endHour:23,isRest:false}
+];
+const SUBS = {english:{n:"📖 英语",t:"tag-english",s:"英语"},edu333:{n:"📚 教综",t:"tag-edu333",s:"教综"},politics:{n:"🏛 政治",t:"tag-politics",s:"政治"},poli806:{n:"🎯 思政806",t:"tag-poli806",s:"思政806"}};
+
+const WC = {english:[
+  {m:"阅读理解·细节理解题",f:"List 1-100: 定位关键词+同义替换"},
+  {m:"阅读理解·主旨大意题",f:"List 101-200: 首尾段+转折词"},
+  {m:"阅读理解·推理判断题",f:"List 201-300: 隐含推断+迷惑选项"},
+  {m:"阅读理解·词义猜测题",f:"List 301-400: 上下文线索+词根词缀"},
+  {m:"英译中翻译专项",f:"List 401-500: 长难句断句+语序调整"},
+  {m:"中译英翻译专项",f:"List 501-600: 主谓结构+时态一致"},
+  {m:"小作文模板训练",f:"List 601-700: 书信/通知/备忘录"},
+  {m:"大作文框架训练",f:"List 701-800: 图表/图画作文结构"},
+  {m:"完形填空专项",f:"List 1-100 第二轮: 上下文逻辑"},
+  {m:"新题型专项训练",f:"List 101-200 第二轮: 七选五/排序"},
+  {m:"翻译+写作综合",f:"List 201-300 第二轮: 限时混合训练"},
+  {m:"全真模拟阅读4篇+完形",f:"List 301-400 第二轮: 限时70min"}],
 edu333:[
-  {main:"📚 教育学原理·教育基本概念",focus:"教育本质与功能辨析"},
-  {main:"📚 教育学原理·教育与人的发展",focus:"影响人发展的因素关系"},
-  {main:"📚 教育学原理·教育目的与制度",focus:"个人本位与社会本位对比"},
-  {main:"📚 教育学原理·课程与教学",focus:"课程与教学的关系"},
-  {main:"📚 中国教育史·古代教育",focus:"先秦儒家教育思想对比"},
-  {main:"📚 中国教育史·近现代教育",focus:"近现代学制演变脉络"},
-  {main:"📚 外国教育史·古希腊罗马",focus:"苏格拉底法与启发式教学"},
-  {main:"📚 外国教育史·近现代教育",focus:"赫尔巴特与杜威对比"},
-  {main:"📚 教育心理学·学生心理",focus:"最近发展区理论应用"},
-  {main:"📚 教育心理学·学习理论",focus:"三大学习理论对比"},
-  {main:"📚 教育心理学·知识与技能",focus:"学习迁移理论"},
-  {main:"📚 综合回顾·框架重建",focus:"各科交叉知识点整合"}],
+  {m:"教育学原理·教育基本概念",f:"教育本质与功能辨析"},
+  {m:"教育学原理·教育与人的发展",f:"影响人发展的因素关系"},
+  {m:"教育学原理·教育目的与制度",f:"个人本位与社会本位对比"},
+  {m:"中国教育史·古代教育",f:"先秦儒家教育思想对比"},
+  {m:"外国教育史·古希腊罗马",f:"苏格拉底法与启发式教学"},
+  {m:"教育心理学·学生心理",f:"最近发展区理论应用"},
+  {m:"教育心理学·学习理论",f:"三大学习理论对比"},
+  {m:"综合回顾·框架重建",f:"各科交叉知识点整合"}],
 politics:[
-  {main:"🏛️ 马原·唯物论",focus:"物质观与意识反作用"},
-  {main:"🏛️ 马原·辩证法",focus:"矛盾分析法"},
-  {main:"🏛️ 马原·认识论",focus:"实践是检验真理的唯一标准"},
-  {main:"🏛️ 马原·唯物史观",focus:"社会存在与社会意识"},
-  {main:"🏛️ 毛中特·毛泽东思想",focus:"新民主主义总路线"},
-  {main:"🏛️ 毛中特·邓小平理论",focus:"社会主义初级阶段的含义"},
-  {main:"🏛️ 毛中特·新时代思想",focus:"新时代主要矛盾变化"},
-  {main:"🏛️ 史纲·近代中国1840-1919",focus:"旧民主主义革命反思"},
-  {main:"🏛️ 史纲·新民主主义1919-1949",focus:"农村包围城市道路"},
-  {main:"🏛️ 史纲·社会主义建设1949-今",focus:"中国特色社会主义的开创"},
-  {main:"🏛️ 思修·思想+道德",focus:"核心价值观三个层面"},
-  {main:"🏛️ 思修·法律篇",focus:"宪法的地位与原则"}],
+  {m:"马原·唯物论",f:"物质观与意识反作用"},
+  {m:"马原·辩证法",f:"矛盾分析法"},
+  {m:"马原·认识论",f:"实践是检验真理的唯一标准"},
+  {m:"毛中特·毛泽东思想",f:"新民主主义总路线"},
+  {m:"毛中特·邓小平理论",f:"社会主义初级阶段"},
+  {m:"史纲·近代中国1840-1919",f:"旧民主主义革命反思"},
+  {m:"史纲·新民主主义1919-1949",f:"农村包围城市道路"},
+  {m:"思修·思想+道德+法律",f:"核心价值观三个层面"}],
 poli806:[
-  {main:"🎯 教学论·课程性质与目标",focus:"四维核心素养"},
-  {main:"🎯 教学论·教学内容分析",focus:"教材分析的基本方法"},
-  {main:"🎯 教学设计·教学目标",focus:"核心素养导向的目标设计"},
-  {main:"🎯 教学设计·教学方法",focus:"议题式教学设计与实施"},
-  {main:"🎯 教学设计·教学过程",focus:"问题链设计的逻辑性"},
-  {main:"🎯 教学设计·教学评价",focus:"核心素养导向的评价方式"},
-  {main:"🎯 教材分析·必修1中特",focus:"中国特色社会主义进入新时代"},
-  {main:"🎯 教材分析·必修2经社",focus:"我国基本经济制度"},
-  {main:"🎯 教材分析·必修3政与法",focus:"党的领导/人民作主/依法治国统一"},
-  {main:"🎯 教材分析·必修4哲文",focus:"马克思主义哲学基本观点"},
-  {main:"🎯 教学技能·说课与微格",focus:"说课的说理艺术"},
-  {main:"🎯 真题实战·历年真题精讲",focus:"论述题答题框架"}]};
-const QZ={english:[
-  {q:"阅读main idea类题常见出题位置？",a:"首段+尾段+各段首句"},
-  {q:"英二翻译评分忠实vs通顺谁优先？",a:"忠实是基础，通顺是加分"},
-  {q:"完形填空中and/but/or的线索在哪？",a:"前后句逻辑关系"},
-  {q:"大作文第一段描述什么？",a:"数据变化趋势+极值点"},
-  {q:"长难句中如何找主句谓语？",a:"排除从句谓语，主句谓语不与连词关联"},
-  {q:"七选五解题核心技巧？",a:"代词指代+关键词复现+逻辑衔接"},
-  {q:"infer/imply题答案特征？",a:"原文未直接说但可推理，不出原词"},
-  {q:"词根词缀法适合哪类词？",a:"派生词(词根+前缀/后缀)"}],
-edu333:[
-  {q:"教育一词最早见于哪部文献？",a:"孟子·尽心上"},
-  {q:"皮亚杰认知发展四阶段？",a:"感知运动→前运算→具体运算→形式运算"},
-  {q:"赫尔巴特四段教学法？",a:"明了→联想→系统→方法"},
-  {q:"生活即教育是谁提出的？",a:"陶行知"},
-  {q:"癸卯学制1904的历史地位？",a:"第一个正式颁布实施的学制"},
-  {q:"最近发展区的教育启示？",a:"教学走在发展前面，提供脚手架"},
-  {q:"个人本位与社会本位的分歧？",a:"个人本位(卢梭)vs社会本位(涂尔干)"},
-  {q:"课程实施三种取向？",a:"忠实/相互适应/创生"}],
-politics:[
-  {q:"哲学基本问题两方面？",a:"①思维与存在何者第一性 ②是否可知"},
-  {q:"矛盾特殊性要求什么方法论？",a:"具体问题具体分析"},
-  {q:"实践是真理标准由什么决定？",a:"真理本性+实践直接现实性"},
-  {q:"新时代主要矛盾？",a:"美好生活需要vs不平衡不充分发展"},
-  {q:"过渡时期总路线概括？",a:"一化三改"},
-  {q:"中国式现代化五个特征？",a:"人口/共富/协调/和谐/和平"},
-  {q:"三大法宝是什么？",a:"统一战线/武装斗争/党的建设"},
-  {q:"根本政治制度是什么？",a:"人民代表大会制度"}],
-poli806:[
-  {q:"高中思政四维核心素养？",a:"政治认同+科学精神+法治意识+公共参与"},
-  {q:"议题与问题的最大区别？",a:"议题有开放性引领性，指向核心素养"},
-  {q:"内容要求与学业要求区别？",a:"内容要求教什么，学业要求学到什么程度"},
-  {q:"思政教师核心素养？",a:"政治/理论/教学/信息/研究素养"},
-  {q:"学情分析包含哪些？",a:"已有知识/经验/认知特点/发展需求"},
-  {q:"良好情境的基本特征？",a:"真实性+典型性+问题性+启发性"},
-  {q:"说课与上课的区别？",a:"说课是说理，上课是实践"},
-  {q:"辨析式教学的价值？",a:"培养辩证思维+价值辨析能力"}]};
-const SCN={mild:[
-  "🌅 小月亮，8点过啦！快开始学习！每一次坚持都在照亮通往考研的路！",
-  "⏰ 魔法少女可不能赖床哦~快进入学习状态吧！",
-  "💪 迟到了一点点，今天依然可以全力以赴！冲冲冲！",
-  "✨ 太阳都晒到枕头啦！快开始今天的魔法修炼吧！",
-  "🌙 迟到没关系，重要的是立刻开始！"],
-moderate:[
-  "🔥 都几点了还不起床！你的对手已经背了100个单词！",
-  "⚡ 魔法能量正在流失！半小时前就该坐在书桌前了！",
-  "💢 时间不等人，考研倒计时可不等人啊！",
-  "😤 这叫早起学习？和床谈恋爱呢！",
-  "📯 紧急集合！考研大军已经出发！"],
-severe:[
-  "😱 一小时过去了！你要放弃魔法了吗！",
-  "🚨 严重警告！考研可不是闹着玩的！",
-  "💔 每个睡懒觉的早晨，都让梦想更远一步...",
-  "🔥🔥🔥 全校第一学了2小时，你还没开始！",
-  "😈 古之立大事者必有坚忍不拔之志！起床！"],
-success:[
-  "🌟 早安！8点前准时签到，自律的一天开始了！",
-  "✨ 晨光属于自律的你！继续加油！",
-  "🌅 早起的魔法少女运气不会太差！",
-  "💖 准时签到！真是令人安心的好习惯~",
-  "🌙 每天准时开始，你就是最棒的魔法少女！"]};
-let state,lv;
-function def(){return{completed:{},checkIn:{},wordReview:{},wordNew:{},quizResults:{}}}
-function ld(){try{const s=localStorage.getItem("mv2");if(s)return JSON.parse(s)}catch(e){}return def()}
-function sv(){try{localStorage.setItem("mv2",JSON.stringify(state))}catch(e){}}
-state=ld();
-function ts(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,"0")+'-'+String(d.getDate()).padStart(2,"0")}
-function wn(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()+3-(t.getDay()+6)%7);const w=new Date(t.getFullYear(),0,4);return 1+Math.round((t-w)/604800000)}
+  {m:"教学论·课程性质与目标",f:"四维核心素养"},
+  {m:"教学设计·教学目标与方法",f:"核心素养导向的目标设计"},
+  {m:"教材分析·必修1中特",f:"中国特色社会主义进入新时代"},
+  {m:"教材分析·必修2经社",f:"我国基本经济制度"},
+  {m:"教学技能·说课与微格",f:"说课的说理艺术"},
+  {m:"真题实战·历年真题精讲",f:"论述题答题框架"}]};
+
+// GREETINGS/ENCOURAGE/TOXIC
+const GREETINGS = [
+  "早安呀小月亮~☀ 新的一天新的进步！",
+  "早上好~今天也要闪闪发光哦！🌸",
+  "早安！又离梦想近了一步，加油！✨",
+  "今天也是元气满满的一天！冲鸭~💪",
+  "早上好呀~最好的投资就是投资自己！📚",
+  "早安！学习是一天最好的打开方式🌟",
+  "叮！你的专属加油包已送达📦 今天也要加油！",
+  "早安~坚持就是胜利，你是最棒的小月亮🌙"
+];
+const TASK_OK = ["太棒了！一个任务搞定！🎉","不错不错，继续保持~✨","小月亮真棒！💪","好厉害！效率很高！🌟","完成一个，离目标又近一步！🎯","优秀！这就是考研人的状态！🔥","很好，奖励一朵小红花🌸","继续加油，状态不错~✨","每一步都算数！🌈","nice！学习能力值+10📈"];
+const ALL_DONE = ["🎉🎉 全部完成！你是今天的MVP！","✨✨ 恭喜小月亮完成所有任务！","💫 全部搞定，真为你骄傲！","🌟 完美收工！任务清零！","🎊 大成功！今日任务全部拿下！","👑 考研女王就是你！"];
+const REST_GO = ["{lbl}时间到啦~快去休息！🍚","{lbl}~别学了！身体最重要！⚡","到{lbl}了！赶紧去休息！🥰","学习重要，但你更重要！{lbl}去放松~☕","{lbl}咯~放心去休息吧！😋","再学我要生气了！{lbl}必须休息！💢"];
+const LATE_TX = [
+  "某人迟到了呢~太阳晒屁股了才想起来学习？🌚",
+  "哟~还知道来打卡？我以为你今天放假了😏",
+  "迟到这么久，昨晚跟枕头深度交流了？💢",
+  "知道几点了吗？你迟到了！⏰",
+  "又迟到？？你是不是跟床签了卖身契？💀",
+  "迟到专业户就是你吧？考研可不考睡懒觉😤",
+  "你知道你迟了多久吗？别人一套阅读都做完了📖",
+  "很好，又迟到。毒舌技能又要升级了👿",
+  "我不想说话了，迟到大王🌚"
+];
+const NIGHT_TX = [
+  "都十点多了！任务还没完，你在干嘛？😤",
+  "这么晚了还没学完，下午摸鱼了吧？😏",
+  "看看表！这么晚了还没搞完？⏰",
+  "不是吧这都几点了？？白天干啥去了💢",
+  "今天的债今天还！熬夜也给我做完！🔥",
+  "你快一点！别把任务拖到明天！👿"
+];
+
+// STATE
+function ts(){return new Date().toISOString().slice(0,10)}
+function wn(d){const s=new Date(d.getFullYear(),0,1);return Math.ceil(((d-s)/86400000+s.getDay()+1)/7)}
 function dw(){return new Date().getDay()}
-function nm(){const n=new Date();return n.getHours()*60+n.getMinutes()}
-function tm(t){const[h,m]=t.split(":").map(Number);return h*60+m}
-function nd(n){const d=new Date();d.setDate(d.getDate()-n);return d}
-function wi(){const s=new Date(2026,5,1);return Math.max(0,Math.min(11,Math.floor((new Date()-s)/604800000)%12))}
-function isSD(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
-function fd(d){return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"}
-function gb(s){let b=BADGES[0];BADGES.forEach(x=>{if(s>=x.min)b=x});return b}
-function rCI(){
-  const t=ts(),c=state.checkIn[t];
-  const e=document.getElementById("checkin-display");
-  if(c){const h=parseInt(c.split(":")[0]);const ok=h<8||(h===8&&parseInt(c.split(":")[1])===0);
-    e.innerHTML='<span class="checkin-status '+(ok?"ontime":"late")+'">'+(ok?"✅ 准时签到 ":"⏰ 迟到签到 ")+c+"</span>"}
-  else{e.innerHTML='<span class="checkin-status pending">⏳ 还未签到</span>'}
+function fd(d){return d.toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"long"})}
+function nm(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function wc(s,w){const a=WC[s];return a[(w-1)%a.length]}
+
+function defState(){return {completed:{},restChecked:{},streak:0,maxStreak:0,quizResults:{},lastGreeting:"",lastToxic:""}}
+let state;
+try{const s=localStorage.getItem("ms2");state=s?JSON.parse(s):defState();
+if(!state.completed)state.completed={};if(!state.restChecked)state.restChecked={}
+}catch(e){state=defState()}
+function sv(){try{localStorage.setItem("ms2",JSON.stringify(state))}catch(e){}}
+
+// TASKS
+function genT(){const today=ts(),wk=getWN(),sk=Object.keys(SUBS);let tks=[];
+const sb=BLOCKS.filter(b=>!b.isRest);let si=wk%sk.length;
+sb.forEach((b,bi)=>{for(let i=0;i<2;i++){const s=sk[(si+bi*2+i)%sk.length];const c=wc(s,wk+i);
+tks.push({id:b.id+"_"+bi+"_"+i,blockId:b.id,sub:s,lb:SUBS[s].s+"："+c.m,dt:c.f})}});return tks}
+function getWN(){return wn(new Date())}
+
+// VOICE
+let vOn=true,vBusy=false;
+function tgV(){vOn=!vOn;const e=document.getElementById("voice-toggle");e.textContent=vOn?"🔊 已开启":"🔇 已关闭";e.className="voice-toggle"+(vOn?" on":"");document.getElementById("voice-status").textContent=vOn?"🎤 晓晓 ready":"🔇 已静音"}
+async function spT(t){if(!vOn||vBusy||!t)return;vBusy=true;
+try{const r=await fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});
+if(!r.ok)throw Error("fail");const b=await r.blob(),u=URL.createObjectURL(b),a=new Audio(u);
+a.onended=()=>{URL.revokeObjectURL(u);vBusy=false};a.onerror=()=>{vBusy=false};await a.play()
+}catch(e){vBusy=false}}
+
+// AI ENGINE
+const AI = {study:[
+  [/学什么|怎么学|计划|怎么安排|今天学/,["建议今天重点攻克 {sub}，再搭配 {sub2} 交叉学习效率更高~",
+    "今天的核心任务是 {sub}，建议先做最难的~","推荐上午学 {sub}，下午做 {sub2} 练习，晚上复盘~"]],
+  [/效率|专注|分心|玩手机|集中/,["试试番茄工作法：专注25分钟休息5分钟！","手机放到看不见的地方，学完再解锁！",
+    "分心很正常！深呼吸3次，告诉自己就学5分钟~","在桌上贴便签提醒自己！"]]],
+encourage:[
+  [/加油|鼓励|坚持|努力|累|心态|emo|焦虑|压力/,["你已经坚持了这么久，已经很了不起了！🌟",
+    "考研是马拉松不是冲刺，累了就休息但别放弃！💪","焦虑的反面是具体，去做一道题！🎯",
+    "你的努力不会辜负你，每天进步一点点！🌈","你比你想象的更强大！✨"]],
+  [/.*/,["今天也很棒呢！继续加油~🌸","每一步都算数！💫","相信自己，你有改变一切的力量！🌟","加油！未来的研究生！💪"]]],
+toxic:[
+  [/没学|不想学|摆烂|放弃|摸鱼|偷懒/,["某人又在和床谈恋爱？知识点不配拥有你的时间？🌚",
+    "摆烂一时爽，考试火葬场。😏","别人在背书你在发呆，差距就是这么拉开的！",
+    "你摸的鱼，都会在考场上化成眼泪流出来~","你今天偷懒就是在给竞争对手送分！⏰"]],
+  [/.*/,["某人今天没打卡？想要小红花还是黄牌？🌚","看来今天是躺平日，那你躺吧~😤","你就是拖延症晚期！💢"]]],
+chat:[
+  [/你好|hi|嗨|hello|早上好|下午好|晚上好/,["你好呀~今天元气满满吗？🌸","嗨嗨！小月亮在线等你的学习问题！📚"]],
+  [/晚安|睡了|困|睡觉/,["晚安~做个好梦！明天继续加油🌙","早点休息，睡好才能学好！💤"]],
+  [/.*/,["嗯~这个问题建议先从基础概念入手~","好问题！但学习没有捷径，坚持就是最好的方法💫","不要想太多，行动是最好的答案！💪","与其纠结，不如先完成今天的任务！🎯"]]]};
+
+const FALL = ["嗯~让我想想…建建议先从基础入手📚","好问题！但方法千千万，适合自己才是最好的~","不要想太多！行动是最好的答案💪","与其纠结，不如先完成今天的任务！🎉"];
+
+let cH=[],uR=[];
+
+function fBR(t){
+  const l=t.toLowerCase();
+  for(const cat of Object.values(AI)){for(const [rx,rs] of cat){if(rx.test(l)){const f=rs.filter(r=>!uR.includes(r));
+    const p=f.length>0?f[Math.floor(Math.random()*f.length)]:rs[Math.floor(Math.random()*rs.length)];
+    uR.push(p);if(uR.length>20)uR=uR.slice(-10);
+    let r=p;const wk=getWN(),ks=Object.keys(SUBS);r=r.replace("{sub}",SUBS[ks[wk%ks.length]].n).replace("{sub2}",SUBS[ks[(wk+1)%ks.length]].n);return r}}}
+  return FALL[Math.floor(Math.random()*FALL.length)]
 }
-function hCI(){
-  const t=ts(),n=new Date(),h=n.getHours(),m=n.getMinutes(),hm=h*60+m;
-  if(state.checkIn[t]){rCI();return}
-  state.checkIn[t]=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");sv();
-  const bar=document.getElementById("scorn-bar");let msg="",cls="";
-  if(hm<=480){msg=SCN.success[Math.floor(Math.random()*SCN.success.length)];cls="success"}
-  else if(hm<=510){msg=SCN.mild[Math.floor(Math.random()*SCN.mild.length)]}
-  else if(hm<=540){msg=SCN.moderate[Math.floor(Math.random()*SCN.moderate.length)]}
-  else{msg=SCN.severe[Math.floor(Math.random()*SCN.severe.length)]}
-  bar.textContent=msg;bar.className="scorn-bar"+(cls?" "+cls:"");bar.style.display="block";
-  setTimeout(()=>{bar.style.display="none"},5000);rCI();
-}
-function gs(){return(dw()===0?SUNDAY:WDAY).map(s=>({...s}))}
-function fs(s){
-  const w=wi();
-  s.forEach(x=>{
-    if(x.type!=="study"&&x.type!=="quiz")return;
-    const c=WC[x.sub];if(!c)return;
-    const wc=c[w]||c[0];if(!wc)return;
-    if(x.id==="a"){x.detail="📖 "+wc.focus}
-    else if(x.sub)x.detail=wc.main+(wc.focus?" | "+wc.focus:"");
-  });
-  return s;
-}
-function rSch(){
-  const c=document.getElementById("schedule-list"),sl=fs(gs());
-  lv=sl;const t=ts(),d=state.completed[t]||{},nn=nm();let ci=-1;
-  c.innerHTML="";
-  sl.forEach((s,i)=>{
-    const sm=tm(s.start),em=tm(s.end),id=s.id==="a"?1:s.id==="b"?2:s.id==="qz"?99:0;
-    const iD=d[s.id]===true,iC=!iD&&nn>=sm&&nn<em;
-    if(iC)ci=i;
-    const sb=SUBJ.find(x=>x.id===s.sub);
-    const tg=sb?'<span class="subject-tag '+sb.tag+'">'+sb.icon+" "+sb.name+"</span>":"";
-    const div=document.createElement("div");
-    div.className="slot"+(iD?" done":"")+(s.type==="break"?" break":"")+(iC&&!iD?" slot-current":"");
-    div.innerHTML='<div class="slot-time">'+s.start+'</div><div class="slot-cb'+(iD?" checked":"")+'"'+(s.type==="break"?'>':'>')+(iD?"✓":"")+'</div>'+
-      '<div class="slot-info">'+(s.type!=="break"?'<div class="slot-subject">'+tg+"</div>":"")+
-      '<div class="slot-label">'+(s.type==="quiz"?"🎯 本周考核":s.label)+'</div>'+
-      '<div class="slot-detail">'+(s.detail||"")+"</div></div>";
-    if(s.type!=="break")div.addEventListener("click",()=>tS(s.id));
-    c.appendChild(div);
-  });
-  if(ci>=0&&c.children[ci])setTimeout(()=>c.children[ci].scrollIntoView({behavior:"smooth",block:"center"}),100);
-  const lb=document.getElementById("today-type");
-  if(dw()===0){lb.textContent="🎯 考核日";lb.style.background="var(--gold-light)";lb.style.color="#D68910"}
-  else{lb.textContent="📚 学习日";lb.style.background="var(--pink-light)";lb.style.color="var(--pink-dark)"}
-}
-function tS(id){
+
+function aCM(t,u){const c=document.getElementById("chat-messages");const d=document.createElement("div");
+d.style.cssText="max-width:85%;padding:8px 12px;border-radius:12px;font-size:.8rem;line-height:1.5;word-break:break-word;animation:msgIn .3s";
+if(u){d.style.cssText+="background:linear-gradient(135deg,#FFE4F0,#E8D5F5);align-self:flex-end;border-bottom-right-radius:4px";d.textContent=t}
+else{d.style.cssText+="background:white;align-self:flex-start;border:1px solid rgba(201,167,235,.15);border-bottom-left-radius:4px";d.innerHTML=t+'<br><span style="font-size:.6rem;color:#7A6F90;cursor:pointer" onclick="spT(\''+t.replace(/'/g,"\\'")+'\')">🔊 朗读</span>'}
+c.appendChild(d);c.scrollTop=c.scrollHeight}
+
+async function sC(){
+  const i=document.getElementById("chat-input"),t=i.value.trim();if(!t)return;i.value="";
+  aCM(t,true);cH.push({r:"u",t});document.getElementById("chat-typing").style.display="block";
+  document.getElementById("chat-send").disabled=true;
+  await new Promise(r=>setTimeout(r,600+Math.random()*400));
+  const r=fBR(t);document.getElementById("chat-typing").style.display="none";
+  document.getElementById("chat-send").disabled=false;aCM(r,false);cH.push({r:"a",t:r});
+  if(cH.length>10)cH=cH.slice(-10);spT(r)}
+
+const QQs=["今天考研应该学什么？","学不动了给我点动力😭","最近好累能鼓励我吗？","来道知识点考考我"];
+function qQ(i){document.getElementById("chat-input").value=QQs[i];sC()}
+
+function tgC(){const p=document.getElementById("chat-panel"),b=document.getElementById("chat-toggle");
+p.classList.toggle("open");b.style.display=p.classList.contains("open")?"none":"block";
+if(p.classList.contains("open")){document.getElementById("chat-unread").style.display="none";document.getElementById("chat-input").focus()}
+else{setTimeout(()=>{if(!document.getElementById("chat-panel").classList.contains("open"))document.getElementById("chat-unread").style.display="block"},30000)}}
+
+// RENDER
+function rG(){
+  const t=ts(),e=document.getElementById("greeting-banner");
+  if(state.lastGreeting!==t){const m=GREETINGS[Math.floor(Math.random()*GREETINGS.length)];
+    e.textContent="✨ "+m;state.lastGreeting=t;sv();setTimeout(()=>spT(m),1500)}
+  else{const h=new Date().getHours();e.textContent="✨ "+(h<12?"上午好~":h<18?"下午好~":"晚上好~")+"追光的人终会光芒万丈！"}}
+
+function rTB(){
+  const c=document.getElementById("task-blocks-container"),t=ts(),ck=getC(t),rk=getR(t);let h="";
+  const tks=genT();window._tks=tks;
+  BLOCKS.forEach(b=>{const bt=tks.filter(t=>t.blockId===b.id),dc=bt.filter(t=>ck[t.id]).length,tc=bt.length;
+    const rd=b.isRest?getR(t)[b.id]:false;
+    h+='<div class="task-block '+b.color+'"><div class="task-block-header">'+b.icon+" "+b.label+' <span class="block-time">'+b.time+'</span>';
+    if(b.isRest)h+=' <span class="block-progress">'+(rd?"✅ 已休息":"⏳ 待休息")+'</span>';
+    else if(tc>0)h+=' <span class="block-progress">'+dc+"/"+tc+'</span>';
+    h+='</div><div class="task-block-content">';
+    if(b.isRest){if(!rd&&isTB(b))
+      h+='<div style="padding:12px 14px;text-align:center"><button class="task-rest-btn" onclick="tR(\''+b.id+'\')">✅ 打卡休息</button><div style="font-size:.7rem;color:#7A6F90;margin-top:6px">休息时间到~记得好好放松！</div></div>';
+      else if(rd)h+='<div style="padding:12px 14px;text-align:center;font-size:.8rem;color:#27AE60">✅ 休息打卡完成！</div>';
+      else h+='<div style="padding:12px 14px;text-align:center;font-size:.75rem;color:#7A6F90">⏳ 休息时间还没到~</div>'}
+    else if(bt.length===0)h+='<div class="task-empty">🎉 暂时没有任务~</div>';
+    else bt.forEach(tk=>{const d=!!ck[tk.id];
+      h+='<div class="task-item'+(d?" done":"")+'" draggable="true" ondragstart="hDS(event)" ondragover="hDO(event)" ondrop="hD(event)" data-id="'+tk.id+'">';
+      h+='<div class="task-cb'+(d?" checked":"")+'" onclick="tT(\''+tk.id+'\')">'+(d?"✓":"")+'</div>';
+      h+='<div class="task-label">'+(tk.sub?'<span class="task-subject '+(SUBS[tk.sub]?SUBS[tk.sub].t:"")+'">'+(SUBS[tk.sub]?SUBS[tk.sub].s:"")+'</span>':"")+tk.lb;
+      if(tk.dt)h+='<div style="font-size:.65rem;color:#7A6F90;margin-top:2px">'+tk.dt+'</div>';h+='</div></div>'});
+    h+='</div></div>'});
+  c.innerHTML=h}
+
+function isTB(b){const n=nm();return n>=b.startHour*60&&n<b.endHour*60}
+function getC(t){t=t||ts();return state.completed[t]||{}}
+function getR(t){t=t||ts();return state.restChecked[t]||{}}
+
+let dSrc=null;
+function hDS(e){dSrc=e.target.dataset.id;e.target.classList.add("dragging")}
+function hDO(e){e.preventDefault();const el=e.target.closest(".task-item");if(el)el.classList.add("drag-over")}
+function hD(e){e.preventDefault();document.querySelectorAll(".task-item").forEach(el=>el.classList.remove("dragging","drag-over"));
+  if(!dSrc)return;const tg=e.target.closest(".task-item");if(!tg)return;
+  const ti=tg.dataset.id,src=window._tks.findIndex(t=>t.id===dSrc),dst=window._tks.findIndex(t=>t.id===ti);
+  if(src>=0&&dst>=0&&src!==dst){const[m]=window._tks.splice(src,1);window._tks.splice(dst,0,m)}dSrc=null;rTB()}
+
+let aDF=false;
+function tT(id){
   const t=ts();if(!state.completed[t])state.completed[t]={};
-  if(state.completed[t][id])delete state.completed[t][id];else state.completed[t][id]=true;
-  sv();rA();
-  const sl=gs(),st=sl.filter(x=>x.type==="study"||x.type==="quiz"),dd=state.completed[t]||{};
-  if(st.every(x=>dd[x.id]===true)&&st.length>0)trig();
+  const d=state.completed[t][id];state.completed[t][id]=!d;
+  if(!d){const m=TASK_OK[Math.floor(Math.random()*TASK_OK.length)];sT(m,"encourage");spT(m)}
+  cAD();uS();sv();rA()}
+
+function tR(bid){
+  const t=ts();if(!state.restChecked[t])state.restChecked[t]={};
+  state.restChecked[t][bid]=Date.now();sv();rTB();const b=BLOCKS.find(x=>x.id===bid);
+  const m=b&&b.id==="lunch"?"午休打卡！好好吃饭下午继续加油🍚":"晚餐打卡！好好休息晚上继续发光🥗";sT(m,"rest")}
+
+function cAD(){
+  const t=ts(),ck=getC(t),tks=window._tks||genT(),sk=tks.filter(tk=>{const b=BLOCKS.find(x=>x.id===tk.blockId);return b&&!b.isRest});
+  const ad=sk.every(tk=>ck[tk.id]);if(ad&&!aDF&&sk.length>0){aDF=true;
+    const m=ALL_DONE[Math.floor(Math.random()*ALL_DONE.length)];sT(m,"encourage");spT(m);sC2("🎉","全部完成！","你今天是真正的学习王者！🌟")}
+  if(!ad)aDF=false}
+
+function sT(m,tp){const c=document.getElementById("toast-container"),d=document.createElement("div");
+  d.style.cssText="padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 4px 20px rgba(180,140,200,.25);font-size:.85rem;margin-bottom:8px;border-left:4px solid "+(tp==="encourage"?"#27AE60":tp==="toxic"?"#E74C3C":"#C9A7EB");
+  d.textContent=m;c.appendChild(d);
+  setTimeout(()=>{d.style.transition="all .5s";d.style.transform="translateX(100%)";d.style.opacity="0";
+    setTimeout(()=>{if(d.parentNode)d.parentNode.removeChild(d)},500)},5000)}
+
+function sC2(ic,tx,sb){
+  document.getElementById("celeb-icon").textContent=ic;
+  document.getElementById("celeb-text").textContent=tx;
+  document.getElementById("celeb-sub").textContent=sb;
+  document.getElementById("celebration-overlay").style.display="flex";
+  const ps=["🌟","✨","⭐","💫","🌸","💖","🎉","🎊","🌈"];
+  for(let i=0;i<25;i++){const e=document.createElement("div");e.className="celeb-particle";
+    e.textContent=ps[i%ps.length];e.style.left=(40+Math.random()*20)+"%";e.style.top=(40+Math.random()*20)+"%";
+    e.style.setProperty("--tx-end",(Math.cos(Math.random()*6.28)*150)+"px");
+    e.style.setProperty("--ty-end",(-200+Math.random()*100)+"px");
+    e.style.fontSize=(1+Math.random()*1.5)+"rem";e.style.animationDuration=(2+Math.random()*1.5)+"s";
+    e.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(e);
+    setTimeout(()=>{if(e.parentNode)e.parentNode.removeChild(e)},4000)}
 }
-function rCd(){
-  const c=document.getElementById("subject-cards"),w=wi(),sl=gs();fs(sl);
-  const t=ts(),d=state.completed[t]||{},st=sl.filter(x=>x.type==="study");
-  const g={};
-  st.forEach(x=>{if(!g[x.sub])g[x.sub]={sub:x.sub,sl:[]};g[x.sub].sl.push(x)});
-  c.innerHTML="";
-  SUBJ.forEach(cfg=>{
-    const gr=g[cfg.id];if(!gr)return;
-    const al=gr.sl.every(x=>d[x.id]===true);
-    const wc=WC[cfg.id]?.[w];if(!wc)return;
-    const cd=document.createElement("div");
-    cd.className="subject-card"+(al?" done":"");
-    cd.innerHTML='<div class="subject-card-header"><div class="subject-card-name">'+cfg.icon+" "+cfg.name+'</div></div>'+
-      '<div class="subject-card-detail"><strong>'+wc.main+'</strong><br><br>🎯 '+wc.focus+"</div>";
-    c.appendChild(cd);
-  });
+function cC(){document.getElementById("celebration-overlay").style.display="none"}
+
+function uS(){
+  const t=ts();let s=0;
+  for(let i=0;i<365;i++){const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().slice(0,10);
+    const c=state.completed[ds];if(!c)break;const tk=Object.keys(c).filter(k=>!k.startsWith("lunch")&&!k.startsWith("dinner"));
+    if(tk.length>=3)s++;else if(i===0&&tk.length>0)s++;else break}
+  state.streak=s;if(s>state.maxStreak)state.maxStreak=s}
+
+function gB(s){return s>=100?{i:"🌙",t:"终极魔法少女"}:s>=60?{i:"🌈",t:"传说魔法使"}:s>=30?{i:"👑",t:"魔法大师"}:s>=21?{i:"💫",t:"高级魔法使"}:s>=14?{i:"🌟",t:"中级魔法使"}:s>=7?{i:"⭐",t:"初级魔法使"}:s>=3?{i:"✨",t:"见习魔法使"}:{i:"🌱",t:"萌芽魔法使"}}
+
+let tCD=false;
+function cTC(){
+  const n=new Date(),h=n.getHours(),m=n.getMinutes(),cm=h*60+m,t=ts(),ck=getC(t);
+  const tks=window._tks||genT(),sk=tks.filter(tk=>{const b=BLOCKS.find(x=>x.id===tk.blockId);return b&&!b.isRest});
+  const dc=sk.filter(tk=>ck[tk.id]).length,tc=sk.length;
+  const lb=BLOCKS.find(b=>b.id==="lunch"),db=BLOCKS.find(b=>b.id==="dinner");
+  if(cm>=lb.startHour*60&&cm<lb.endHour*60&&!getR(t)["lunch"]&&dc>0&&!tCD){const m=REST_GO[Math.floor(Math.random()*REST_GO.length)].replace("{lbl}","午休");sT(m,"rest");spT(m);tCD=true;setTimeout(()=>tCD=false,60000)}
+  if(cm>=db.startHour*60&&cm<db.endHour*60&&!getR(t)["dinner"]&&dc>0&&!tCD){const m=REST_GO[Math.floor(Math.random()*REST_GO.length)].replace("{lbl}","晚餐");sT(m,"rest");spT(m);tCD=true;setTimeout(()=>tCD=false,60000)}
+  cRE("lunch","afternoon");cRE("dinner","evening");
+  if(h>=22&&tc>0&&dc<tc&&state.lastToxic!==t){const m=NIGHT_TX[Math.floor(Math.random()*NIGHT_TX.length)];sT(m,"toxic");spT(m);state.lastToxic=t;sv()}}
+function cRE(ri,nb){
+  const t=ts(),r=BLOCKS.find(x=>x.id===ri),nx=BLOCKS.find(x=>x.id===nb);if(!r||!nx)return;
+  const cm=new Date();const mm=cm.getHours()*60+cm.getMinutes(),re=r.endHour*60,lt=re+30;
+  if(getR(t)[ri]&&mm>lt){const ck=getC(t),nt=(window._tks||genT()).filter(t=>t.blockId===nb);const sn=nt.some(t=>ck[t.id]);
+    if(!sn&&!tCD){const m=LATE_TX[Math.floor(Math.random()*LATE_TX.length)];sT(m,"toxic");spT(m);tCD=true;setTimeout(()=>tCD=false,120000)}}}
+
+function rA(){
+  rP();rS();rW();rH();rC();rQ();rR();rTB();rG()}
+
+function rP(){
+  const t=ts(),ck=getC(t),tks=window._tks||genT(),sk=tks.filter(tk=>{const b=BLOCKS.find(x=>x.id===tk.blockId);return b&&!b.isRest});
+  const d=sk.filter(tk=>ck[tk.id]).length,tl=sk.length,p=tl>0?Math.round(d/tl*100):0;
+  document.getElementById("progress-fill").style.width=p+"%";
+  document.getElementById("progress-text").textContent=p+"% 完成";
+  document.getElementById("progress-count").textContent=d+"/"+t+" 任务";
+  document.getElementById("today-progress").textContent=d+"/"+t}
+
+function rS(){
+  const b=gB(state.streak);document.getElementById("streak-display").innerHTML=
+    '<span style="font-size:2.5rem;display:block">'+b.i+'</span><div style="font-size:1.5rem;font-weight:700;margin:4px 0">'+state.streak+' 天</div><div style="font-size:.8rem;color:#7A6F90">'+b.t+'</div>'
 }
-function rWs(){
-  const t=ts(),r=state.wordReview[t]===true,n=state.wordNew[t]===true;
-  document.getElementById("word-review-count").textContent=r?"300":"0";
-  document.getElementById("word-new-count").textContent=n?"100":"0";
-  document.getElementById("word-review-num").textContent=r?"300":"0";
-  document.getElementById("word-review-num").className="num"+(r?" done":"");
-  document.getElementById("word-new-num").textContent=n?"100":"0";
-  document.getElementById("word-new-num").className="num"+(n?" done":"");
-  const rb=document.getElementById("word-review-btn");rb.textContent=r?"✅ 已完成":"✓ 标记完成";rb.className="word-btn "+(r?"done":"pending");
-  const nb=document.getElementById("word-new-btn");nb.textContent=n?"✅ 已完成":"✓ 标记完成";nb.className="word-btn "+(n?"done":"pending");
-}
-function tWR(){const t=ts();state.wordReview[t]=!(state.wordReview[t]===true);sv();rWs()}
-function tWN(){const t=ts();state.wordNew[t]=!(state.wordNew[t]===true);sv();rWs()}
-function rHrs(){
-  const t=ts(),d=state.completed[t]||{},sl=gs();let total=0,exp=0;
-  sl.forEach(s=>{if(s.type==="break")return;
-    const[sH,sM]=s.start.split(":").map(Number),[eH,eM]=s.end.split(":").map(Number),m=(eH*60+eM)-(sH*60+sM);exp+=m;if(d[s.id])total+=m});
-  document.getElementById("study-hours-num").textContent=(total/60).toFixed(1);
-  document.getElementById("study-gauge").style.setProperty("--pct",exp>0?Math.round(total/exp*100)+"%":"0%");
-}
-function rDst(){
-  const c=document.getElementById("subject-distribution"),t=ts(),d=state.completed[t]||{},sl=gs();
-  const sj={};const clr={english:"#2471A3",edu333:"#7D3C98",politics:"#C0392B",poli806:"#D68910"};
-  const nm={english:"英二",edu333:"教育333",politics:"政治",poli806:"思政806"};
-  sl.forEach(s=>{if(s.type==="break"||!s.sub)return;
-    const[sH,sM]=s.start.split(":").map(Number),[eH,eM]=s.end.split(":").map(Number),m=(eH*60+eM)-(sH*60+sM);
-    if(d[s.id])sj[s.sub]=(sj[s.sub]||0)+m});
-  c.innerHTML="";
-  Object.entries(sj).forEach(([k,m])=>{if(m<=0)return;
-    const e=document.createElement("div");e.className="donut-item";
-    e.innerHTML='<span class="donut-dot" style="background:'+(clr[k]||"#999")+'"></span><span>'+(nm[k]||k)+" "+(m/60).toFixed(1)+"h</span>";c.appendChild(e)});
-  if(!c.children.length)c.innerHTML='<div style="font-size:0.7rem;color:var(--text-light)">暂无学习数据~</div>';
-}
-function rCnt(){
-  const d=Math.max(0,Math.ceil((EXAM-new Date())/864e5));
-  document.getElementById("countdown-number").textContent=d;
-  const m=document.getElementById("countdown-msg");
-  if(d===0)m.textContent="🎉 考试日！冲鸭！";
-  else if(d<=7)m.textContent="⚡ 冲刺阶段！全力以赴！";
-  else if(d<=30)m.textContent="🔥 最后冲刺！加油小月亮！";
-  else if(d<=100)m.textContent="💪 百日冲刺！离梦想越来越近！";
-  else m.textContent="✨ 稳住心态稳步前进！目标380！";
-}
-function gStr(){
-  let s=0;
-  for(let i=0;i<365;i++){
-    const d=nd(i),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,"0")+'-'+String(d.getDate()).padStart(2,"0");
-    const dd=state.completed[ds];if(!dd||Object.keys(dd).length===0)break;
-    const sl=d.getDay()===0?SUNDAY:WDAY,st=sl.filter(x=>x.type==="study"||x.type==="quiz");
-    if(st.some(x=>dd[x.id]))s++;else break;
-  }
-  return s;
-}
-function rStr(){const s=gStr(),b=gb(s);
-  document.getElementById("streak-number").textContent=s;
-  document.getElementById("streak-badge").textContent=b.emoji;
-  document.getElementById("streak-badge-name").textContent=b.name}
-function rHt(){
-  const c=document.getElementById("heatmap-grid"),n=new Date(),y=n.getFullYear(),m=n.getMonth(),days=new Date(y,m+1,0).getDate();
-  c.innerHTML="";
-  for(let d=1;d<=days;d++){const dt=new Date(y,m,d),ds=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,"0")+'-'+String(dt.getDate()).padStart(2,"0");
-    const tod=isSD(dt,n),dd=state.completed[ds]||{},cnt=Object.keys(dd).length;
-    let lv=0;if(cnt>0&&cnt<=2)lv=1;else if(cnt<=5)lv=2;else if(cnt<=8)lv=3;else if(cnt>8)lv=4;
-    const cl=document.createElement("div");cl.className="heat-cell l"+lv+(tod?" today":"");cl.title=ds+" - "+(cnt>0?"完成"+cnt+"项":"无记录");
-    c.appendChild(cl)}
-}
-function startQ(){
-  document.getElementById("quiz-overlay").classList.add("show");
-  genQ(document.getElementById("quiz-card"));
-}
-function genQ(con){
-  const n=new Date(),wk=n.getFullYear()+'-W'+String(wn(n)).padStart(2,"0");
-  const p=state.quizResults[wk];if(p&&p.f){showQR(con,p);return}
-  const qs=[],sn={english:"英二",edu333:"教育综合333",politics:"政治",poli806:"学科思政806"};
-  Object.entries(QZ).forEach(([sub,qz])=>{[...qz].sort(()=>Math.random()-0.5).slice(0,3).forEach(q=>qs.push({subject:sub,...q}))});
-  qs.sort(()=>Math.random()-0.5);let idx=0;const ans={};
-  function sQ(){
-    if(idx>=qs.length){fin(ans);return}
-    const q=qs[idx];
-    con.innerHTML='<div class="quiz-title">🎯 周考核 <span style="font-size:0.8rem;font-weight:400;color:var(--text-light)">('+(idx+1)+'/'+qs.length+')</span></div>'+
-      '<div style="font-size:0.65rem;color:var(--text-light);margin-bottom:10px;text-align:center">'+(sn[q.subject]||q.subject)+'</div>'+
-      '<div class="quiz-question"><div class="quiz-q-text">'+(idx+1)+". "+q.q+'</div></div>'+
-      '<div style="text-align:center;font-size:0.7rem;color:var(--text-light);margin-bottom:10px">你掌握了吗？</div>'+
-      '<div class="quiz-options" style="justify-content:center">'+
-      '<button class="quiz-opt" onclick="aq('+idx+',true)" style="flex:0 0 auto;padding:8px 24px">✅ 已掌握</button>'+
-      '<button class="quiz-opt" onclick="aq('+idx+',false)" style="flex:0 0 auto;padding:8px 24px">📖 需复习</button></div>'+
-      '<div style="text-align:center;margin-top:10px;font-size:0.75rem;color:var(--text-light)">💡 '+(q.a||"")+"</div>";
-  }
-  window.aq=function(i,k){ans[i]={q:qs[i],k};idx++;sQ()};
-  sQ();
-  function fin(an){const t=Object.keys(an).length,k=Object.values(an).filter(x=>x.k).length,s=t>0?Math.round(k/t*100):0;
-    const n2=new Date(),wk2=n2.getFullYear()+'-W'+String(wn(n2)).padStart(2,"0");
-    state.quizResults[wk2]={s,an,f:true};sv();showQR(con,{s,an})}
-}
-function showQR(con,r){
-  const s=r.s;let e="";
-  if(s>=90)e="🌟 太棒了！本周学习效果超棒！继续保持！";
-  else if(s>=70)e="✨ 不错！大部分知识点都掌握了，继续加油！";
-  else if(s>=50)e="💪 还需加把劲！下周多复习薄弱环节！";
-  else e="🌱 效果不太好，下周调整学习方法，加油！";
-  const t=Object.keys(r.an||{}).length,nd=Object.values(r.an||{}).filter(x=>!x.k).length;
-  con.innerHTML='<div class="quiz-title">🎉 本周考核完成！</div>'+
-    '<div class="quiz-result"><div class="quiz-score">'+s+'</div><div class="quiz-score-label">掌握率</div><div class="quiz-encourage">'+e+"</div></div>"+
-    '<div style="text-align:center;font-size:0.8rem;color:var(--text-light);line-height:1.8">📊 共考核 '+t+" 题 · 已掌握 "+(t-nd)+" 题 · 需复习 "+nd+" 题</div>"+
-    (nd>0?'<div style="text-align:center;font-size:0.75rem;color:var(--pink-dark);margin-top:8px">📌 需复习的知识点下周记得回顾！</div>':"")+
-    '<button class="quiz-btn" onclick="clQ()">知道了！继续加油 💪</button>'
-}
-function clQ(){document.getElementById("quiz-overlay").classList.remove("show");rA()}
-let cb=null;
-function trig(){
-  document.getElementById("celebration-overlay").classList.add("show");
-  const pts=["🌟","✨","⭐","💫","🌸","💖","🎉","🎊","🌈","💕","🦋","🌙"];
-  for(let i=0;i<30;i++){const el=document.createElement("div");el.className="celeb-particle";
-    el.textContent=pts[i%pts.length];
-    const sx=40+Math.random()*20,sy=40+Math.random()*20,a=Math.random()*360,d=100+Math.random()*300;
-    const tx=Math.cos(a*Math.PI/180)*d*0.3,ty=Math.sin(a*Math.PI/180)*d*0.3-100;
-    el.style.left=sx+"%";el.style.top=sy+"%";
-    el.style.setProperty("--tx",tx+"px");el.style.setProperty("--ty",ty+"px");
-    el.style.setProperty("--tx-end",tx*2.5+"px");el.style.setProperty("--ty-end",ty*2.5+200+"px");
-    el.style.fontSize=(1+Math.random()*1.5)+"rem";
-    el.style.animationDuration=(2+Math.random()*1.5)+"s";el.style.animationDelay=(Math.random()*0.5)+"s";
-    document.body.appendChild(el);setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el)},4000)}
-  if(cb)clearTimeout(cb);cb=setTimeout(()=>{document.getElementById("celebration-overlay").classList.remove("show")},8000)
-}
-function clC(){document.getElementById("celebration-overlay").classList.remove("show");if(cb){clearTimeout(cb);cb=null}}
-function rStr2(){document.getElementById("stars-container").innerHTML="";
-  const cc=document.getElementById("stars-container"),cs=["#F8B4D9","#C9A7EB","#FCE38A","#FFB6C1","#DDA0DD"];
-  for(let i=0;i<20;i++){const s=document.createElement("div");s.className="float-star";
+
+function rW(){
+  const c=document.getElementById("week-chart"),ds=["日","一","二","三","四","五","六"];let h="";
+  const td=new Date();
+  for(let i=6;i>=0;i--){const d=new Date(td);d.setDate(d.getDate()-i);const ds2=d.toISOString().slice(0,10);
+    const ck2=state.completed[ds2]||{},tc=Object.keys(ck2).filter(k=>!k.startsWith("lunch")&&!k.startsWith("dinner")).length;
+    const p=Math.min(tc/4*100,100),isT=i===0;
+    h+='<div class="day-bar" style="display:flex;flex-direction:column;align-items:center;gap:4px">';
+    h+='<div class="bar" style="width:28px;height:40px;border-radius:6px;background:rgba(248,180,217,.15);position:relative;overflow:hidden;'+(isT?"border:2px solid #E891B8":"")+'">';
+    h+='<div class="fill-bar" style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,#F8B4D9,#C9A7EB);border-radius:6px 6px 0 0;transition:height .5s;height:'+p+'%"></div></div>';
+    h+='<div style="font-size:.6rem;color:#7A6F90'+(isT?";font-weight:700;color:#4A3F5C":"")+'">'+ds[d.getDay()]+'</div></div>'}
+  c.innerHTML=h}
+
+function rH(){
+  document.getElementById("date-display").textContent="📅 "+fd(new Date());
+  document.getElementById("clock-display").textContent=String(new Date().getHours()).padStart(2,"0")+":"+String(new Date().getMinutes()).padStart(2,"0");
+  const e=new Date(2026,11,19),d=Math.ceil((e-new Date())/(86400000));
+  document.getElementById("countdown-display").textContent="⏳ "+d+"天";
+  document.getElementById("badge-display").textContent=gB(state.streak).i;
+  document.getElementById("streak-display").textContent=state.streak}
+
+function rC(){
+  const c=document.getElementById("subject-cards"),wk=getWN();let h='<div class="subject-cards">';
+  Object.keys(SUBS).forEach((s,i)=>{const w=wc(s,wk+i);h+='<div class="subject-card"><div class="subj-name" style="font-weight:700;font-size:.75rem;margin-bottom:2px">'+SUBS[s].n+'</div><div style="font-size:.7rem">'+w.m+'</div><div style="font-size:.6rem;color:#7A6F90;margin-top:2px">'+w.f+'</div></div>'});
+  h+="</div>";c.innerHTML=h}
+
+function rQ(){
+  const e=document.getElementById("quiz-status");
+  if(dw()===0){const n=nm();if(n>=510&&n<600)
+    e.innerHTML='<button onclick="sQz()" style="padding:6px 20px;border-radius:10px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;cursor:pointer;font-size:.8rem">🎯 开始本周考核</button>';
+    else if(n<510)e.textContent="📝 本周考核8:30开放";else e.textContent="⏰ 本周考核时间已过~"}
+  else e.textContent="📝 周日8:30开放考核~"}
+
+function rR(){
+  const e=document.getElementById("ranking-info");let tt=0,ct=0;
+  for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().slice(0,10);
+    const c=state.completed[ds]||{},tk=Object.keys(c).filter(k=>!k.startsWith("lunch")&&!k.startsWith("dinner"));ct+=tk.length;tt+=4}
+  const r=tt>0?Math.round(ct/tt*100):0;
+  e.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>📊 周完成率</span><span style="font-weight:700">'+r+'%</span></div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>🔥 最高连续</span><span style="font-weight:700">'+state.maxStreak+'天</span></div><div style="display:flex;justify-content:space-between"><span>📚 总任务</span><span style="font-weight:700">'+ct+'</span></div>'}
+
+// QUIZ
+let qS=null;
+const QZ={english:[{q:"阅读main idea类题常见出题位置？",a:"首段+尾段+各段首句"},{q:"英二翻译评分忠实vs通顺谁优先？",a:"忠实是基础，通顺是加分"},{q:"完形填空中and/but/or的线索在哪？",a:"前后句逻辑关系"}],
+edu333:[{q:"教育一词最早见于哪部文献？",a:"孟子·尽心上"},{q:"皮亚杰认知发展四阶段？",a:"感知运动→前运算→具体运算→形式运算"},{q:"赫尔巴特四段教学法？",a:"明了→联想→系统→方法"}],
+politics:[{q:"哲学基本问题两方面？",a:"①思维与存在何者第一性 ②是否可知"},{q:"矛盾特殊性要求什么方法论？",a:"具体问题具体分析"},{q:"新时代主要矛盾？",a:"美好生活需要vs不平衡不充分发展"}],
+poli806:[{q:"思政课核心素养四维？",a:"政治认同/科学精神/法治意识/公共参与"},{q:"议题式教学的核心特征？",a:"以议题为线索，以情境为载体"},{q:"说课的基本环节？",a:"说教材→说学情→说目标→说方法→说过程→说反思"}]};
+
+function sQz(){
+  if(dw()!==0){sT("周日才开放考核哦~","info");return}const n=nm();if(n<510||n>=600){sT("考核时间：周日8:30-10:00","info");return}
+  let qs=[];Object.keys(QZ).forEach(s=>{const p=QZ[s].sort(()=>Math.random()-.5).slice(0,2);p.forEach(q=>qs.push({...q,sub:s}))});
+  qs=qs.sort(()=>Math.random()-.5).slice(0,8);
+  qS={qs,i:0,ans:{},t:qs.length};sQQ();document.getElementById("quiz-overlay").style.display="flex"}
+function sQQ(){
+  const q=qS;const c=document.getElementById("quiz-content");
+  if(q.i>=q.t){fQ();return}const qq=q.qs[q.i];const sn={english:"📖英语",edu333:"📚教综",politics:"🏛政治",poli806:"🎯思政"};
+  c.innerHTML='<div style="font-size:1.1rem;font-weight:700;text-align:center;margin-bottom:16px">📝 考核 <span style="font-size:.7rem;color:#7A6F90">'+(q.i+1)+"/"+q.t+'</span></div><div style="font-size:.75rem;text-align:center;color:#7A6F90;margin-bottom:10px">'+(sn[qq.sub]||qq.sub)+'</div><div style="font-size:.85rem;line-height:1.6;margin-bottom:12px">'+(q.i+1)+". "+qq.q+'</div><div style="text-align:center;margin:12px 0"><button class="quiz-opt" onclick="aQ(true)" style="padding:8px 20px;border-radius:10px;border:1px solid #F8B4D9;background:white;cursor:pointer;margin-right:10px">✅ 已掌握</button><button class="quiz-opt" onclick="aQ(false)" style="padding:8px 20px;border-radius:10px;border:1px solid #F8B4D9;background:white;cursor:pointer">📖 需复习</button></div><div style="text-align:center;margin-top:10px;font-size:.75rem;color:#7A6F90">💡 '+qq.a+"</div>"}
+function aQ(k){qS.ans[qS.i]={q:qS.qs[qS.i],k};qS.i++;sQQ()}
+function fQ(){
+  const q=qS,n=Object.keys(q.ans).length,k=Object.values(q.ans).filter(x=>x.k).length,s=n>0?Math.round(k/n*100):0;
+  const wk=new Date().getFullYear()+"-W"+String(wn(new Date())).padStart(2,"0");state.quizResults[wk]={s};sv();
+  const c=document.getElementById("quiz-content"),en=s>=90?"🌟 太棒了！":s>=70?"✨ 不错！":s>=50?"💪 还需加把劲！":"🌱 效果不太好～";
+  const nd=Object.values(q.ans).filter(x=>!x.k).length;
+  c.innerHTML='<div style="font-size:1.1rem;font-weight:700;text-align:center;margin-bottom:16px">🎉 本周考核完成！</div><div style="text-align:center"><div style="font-size:3rem;font-weight:700;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">'+s+'</div><div style="font-size:.85rem;color:#7A6F90;margin-bottom:8px">掌握率</div><div style="font-size:.85rem;margin-bottom:12px">'+en+'</div></div><div style="text-align:center;font-size:.8rem;color:#7A6F90">📊 共考核 '+n+' 题 · 已掌握 '+(n-nd)+' 题 · 需复习 '+nd+' 题</div><div style="text-align:center;margin-top:16px"><button onclick="cQz()" style="padding:8px 24px;border-radius:12px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;cursor:pointer;font-size:.9rem">知道了！继续加油💪</button></div>';
+  const cm=s>=70?"考核完成！正确率"+s+"%太棒了！":"考核完成，正确率"+s+"%，继续加油哦！";sT(cm,"encourage");spT(cm)}
+function cQz(){document.getElementById("quiz-overlay").style.display="none";qS=null}
+
+// INIT
+function iS(){
+  const c=document.getElementById("stars-container"),cs=["#F8B4D9","#C9A7EB","#FCE38A","#FFB6C1","#DDA0DD"];
+  for(let i=0;i<15;i++){const s=document.createElement("div");s.className="float-star";
     const sz=4+Math.random()*10;s.style.width=sz+"px";s.style.height=sz+"px";
     s.style.left=Math.random()*100+"%";s.style.background=cs[i%cs.length];
     s.style.animationDuration=(10+Math.random()*20)+"s";s.style.animationDelay=(Math.random()*20)+"s";
-    s.style.opacity=0.2+Math.random()*0.4;cc.appendChild(s)}
+    s.style.opacity=.2+Math.random()*.4;c.appendChild(s)}
 }
-function rCl(){const n=new Date();document.getElementById("clock-display").textContent=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")}
-function rDt(){document.getElementById("date-display").textContent="📅 "+fd(new Date())}
-function rA(){rSch();rCd();rWs();rHrs();rDst();rCnt();rHt();rStr();rCI();rCl();rDt()}
 function init(){
-  rStr2();rA();hCI();
-  if(dw()===0){setTimeout(()=>{const t=ts(),d=state.completed[t]||{},qs=SUNDAY.find(x=>x.id==="qz");
-    if(qs&&!d["qz"]){const m=nm(),st=tm(qs.start),et=tm(qs.end);if(m>=st&&m<et)startQ()}},2000)}
-  setInterval(()=>{rCl();rCnt();rSch()},60000);
-  setInterval(()=>{if(new Date().getHours()===0){rA();hCI()}},300000)
+  iS();uS();rA();
+  // Bind events
+  document.getElementById("voice-toggle").onclick=tgV;
+  document.getElementById("voice-test").onclick=()=>spT("你好呀~我是小月亮的学习助手晓晓，今天也要加油哦！");
+  document.getElementById("chat-toggle").onclick=tgC;
+  document.getElementById("chat-close").onclick=tgC;
+  document.getElementById("chat-send").onclick=sC;
+  document.getElementById("chat-input").onkeydown=function(e){if(e.key==="Enter")sC()};
+  document.getElementById("celeb-close").onclick=cC;
+  for(let i=0;i<4;i++)document.getElementById("cq"+i).onclick=()=>qQ(i);
+  setInterval(()=>{const n=new Date();document.getElementById("clock-display").textContent=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");rTB();rP();cTC()},30000);
+  setInterval(()=>{if(new Date().getHours()===0&&new Date().getMinutes()===0)rA()},60000);
 }
-window.aq=null;window.clQ=clQ;window.tWR=tWR;window.tWN=tWN;window.clC=clC;
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 </script></body></html>
-
-
-

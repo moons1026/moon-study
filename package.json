@@ -1,0 +1,16 @@
+{
+  "name": "namecard",
+  "version": "1.0.0",
+  "description": "为 **杨魁月**（22岁 · 学前教育专业）打造的魔法少女主题考研备考打卡网站。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "edge-tts-universal": "^1.4.0",
+    "express": "^5.2.1"
+  }
+}
