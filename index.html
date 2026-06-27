@@ -107,30 +107,63 @@ body{font-family:"PingFang SC",sans-serif;background:linear-gradient(135deg,#FFF
   .task-label{font-size:.7rem}
   .subject-cards{grid-template-columns:1fr}
 }
-</style></head><body><div id="stars-container"></div><div class="toast-container" id="toast-container"></div><div class="app-container"><div class="header"><div id="greeting-banner">✨ 加载中...</div><h1>✨ <span class="highlight">小月亮考研魔法之旅</span> ✨</h1><div class="subtitle" id="daily-quote">🌸 今天也要加油呀~</div><div class="voice-bar">语音 <span class="voice-toggle on" id="voice-toggle">🔊 已开启</span><span class="voice-status" id="voice-status">🎤 晓晓 ready</span><span style="font-size:.7rem;color:#7A6F90;cursor:pointer" id="voice-test">试听</span></div><div class="header-meta"><span class="meta-item">📅 <span id="date-display"></span></span><span class="meta-item">⏰ <span id="clock-display"></span></span><span class="meta-item">🔥 连续 <span class="value" id="streak-display">0</span> 天</span><span class="meta-item">🏆 <span class="value" id="badge-display">🌱</span></span><span class="meta-item">📆 <span id="countdown-display">考研倒计时</span></span></div></div><div class="main-grid"><div class="card" style="grid-column:1"><div class="card-title">📋 今日任务 <span class="badge" id="today-progress">0/0</span></div><div id="task-blocks-container"></div></div><div style="grid-column:2"><div class="card"><div class="card-title">📊 今日进度</div><div class="progress-bar"><div class="fill" id="progress-fill"></div></div><div style="display:flex;justify-content:space-between;font-size:.75rem;color:#7A6F90"><span id="progress-text">0% 完成</span><span id="progress-count">0/0 任务</span></div></div><div class="card" style="margin-top:12px"><div class="card-title">📈 本周学习</div><div class="week-chart" id="week-chart"></div></div><div class="card" style="margin-top:12px"><div class="card-title">📚 学科分布</div><div id="subject-distribution"></div></div><div class="motivation-box" id="motivation-box">💫 梦想不会发光，发光的是追梦的你。</div></div><div style="grid-column:3"><div class="card"><div class="card-title">🎯 排行榜</div><div id="ranking-info" style="font-size:.78rem;color:#7A6F90"></div></div><div class="card" style="margin-top:12px"><div class="card-title">📖 今日学习内容</div><div id="subject-cards"></div></div>
+
+/* === Mobile Responsive === */
+@media (max-width:768px){
+  .main-grid{grid-template-columns:1fr!important;gap:8px!important;padding:0 6px!important}
+  .header-top{flex-direction:column;gap:6px;padding:10px!important}
+  .header-meta{flex-wrap:wrap;gap:4px 8px!important;justify-content:center!important}
+  .meta-item{font-size:.6rem!important;padding:2px 8px!important}
+  .card{padding:10px!important}
+  .card-title{font-size:.85rem!important}
+  .task-item{padding:8px 10px!important;font-size:.72rem!important}
+  .chat-panel{width:100%!important;height:50vh!important;bottom:0!important;right:0!important;border-radius:16px 16px 0 0!important}
+  .rest-block{padding:8px!important;font-size:.72rem!important}
+  .rest-btn{font-size:.7rem!important;padding:4px 12px!important}
+  .badge{font-size:.55rem!important;padding:1px 6px!important}
+  .quiz-card{width:90%!important;max-height:80vh!important;padding:16px!important}
+  .celebration{font-size:1.2rem!important}
+  .celebration .emoji{font-size:3rem!important}
+  #chat-input{font-size:.75rem!important}
+  .progress-bar{height:14px!important}
+  #daily-summary{font-size:.7rem!important;min-height:50px!important}
+  #toast-container{top:10px!important;right:6px!important;max-width:200px!important}
+  .week-chart{height:60px!important}
+  .chart-bar{font-size:.5rem!important}
+}
+@media (max-width:480px){
+  .header-top{padding:8px!important}
+  .main-grid{gap:6px!important;padding:0 4px!important}
+  .card{padding:8px!important}
+  .task-item{padding:6px 8px!important;font-size:.68rem!important}
+  .meta-item{font-size:.55rem!important;padding:1px 6px!important}
+  .subject-tag{font-size:.55rem!important;padding:1px 6px!important}
+}
+
+</style></head><body><div id="stars-container"></div><div class="toast-container" id="toast-container"></div><div class="app-container"><div class="header"><div id="greeting-banner">✨ 加载中...</div><h1>✨ <span class="highlight">小月亮考研魔法之旅</span> ✨</h1><div class="subtitle" id="daily-quote">🌅 今天也要加油呀~</div><div class="voice-bar">语音 <span class="voice-toggle on" id="voice-toggle">🔊 已开启</span><span class="voice-status" id="voice-status">🌅 晓晓 ready</span><span style="font-size:.7rem;color:#7A6F90;cursor:pointer" id="voice-test">试听</span></div><div class="header-meta"><span class="meta-item">📅 <span id="date-display"></span></span><span class="meta-item">⏰ <span id="clock-display"></span></span><span class="meta-item">🔥 连续 <span class="value" id="streak-display">0</span> 天</span><span class="meta-item">🌅 <span class="value" id="badge-display">🌅</span></span><span class="meta-item">📆 <span id="countdown-display">考研倒计时</span></span></div></div><div class="main-grid"><div class="card" style="grid-column:1"><div class="card-title">📋 今日任务 <span class="badge" id="today-progress">0/0</span></div><div id="task-blocks-container"></div></div><div style="grid-column:2"><div class="card"><div class="card-title">📊 今日进度</div><div class="progress-bar"><div class="fill" id="progress-fill"></div></div><div style="display:flex;justify-content:space-between;font-size:.75rem;color:#7A6F90"><span id="progress-text">0% 完成</span><span id="progress-count">0/0 任务</span></div></div><div class="card" style="margin-top:12px"><div class="card-title">📈 本周学习</div><div class="week-chart" id="week-chart"></div></div><div class="card" style="margin-top:12px"><div class="card-title">📚 学科分布</div><div id="subject-distribution"></div></div><div class="motivation-box" id="motivation-box">💫 梦想不会发光，发光的是追梦的你。</div></div><div style="grid-column:3"><div class="card"><div class="card-title">🌅 排行榜</div><div id="ranking-info" style="font-size:.78rem;color:#7A6F90"></div></div><div class="card" style="margin-top:12px"><div class="card-title">📖 今日学习内容</div><div id="subject-cards"></div></div>
 <div class="card" style="margin-top:12px">
   <div class="card-title">📝 今日学习总结 <span class="badge" style="cursor:pointer;font-size:.65rem;background:var(--pink-light)" onclick="showPrevSummaries()">📋 历史</span></div>
   <textarea id="daily-summary" placeholder="总结今天学了什么？有哪些收获和不足？&#10;例如：阅读做了2篇，正确率75%..." style="width:100%;border:1px solid rgba(201,167,235,.25);border-radius:10px;padding:8px;font-size:.75rem;font-family:inherit;outline:none;background:rgba(255,255,255,.5);resize:vertical;min-height:60px;line-height:1.5"></textarea>
   <div style="display:flex;gap:6px;margin-top:6px">
     <button onclick="saveSummary()" style="flex:1;padding:5px 0;border-radius:8px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;font-size:.72rem;cursor:pointer">💾 保存总结</button>
-    <span style="font-size:.6rem;color:#7A6F90;line-height:24px" id="summary-status"></span>
+    <span style="font-size:.6rem;color:#7A6F90;line-height:24px" id="summary-status" style="font-size:.7rem;color:#7A6F90;font-weight:500;min-width:60px;text-align:right"></span>
   </div>
 </div>
-<div class="card" style="margin-top:12px"><div class="card-title">📝 周考核</div><div id="quiz-status" style="font-size:.75rem;color:#7A6F90;text-align:center;padding:8px">周日8:30开放考核</div></div></div></div></div><button class="chat-toggle-btn" id="chat-toggle">💬<span class="unread-dot" id="chat-unread" style="position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#E74C3C;border:2px solid white;display:none"></span></button><div class="chat-panel" id="chat-panel"><div class="chat-header" style="padding:12px 16px;background:linear-gradient(135deg,#FFE4F0,#E8D5F5);display:flex;align-items:center;justify-content:space-between;flex-shrink:0"><span style="font-weight:700;font-size:.9rem">💬 小月亮AI助手</span><button class="chat-close" id="chat-close" style="background:none;border:none;font-size:1.1rem;cursor:pointer;color:#7A6F90">✕</button></div><div class="chat-messages" id="chat-messages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:rgba(248,180,217,.03)"><div class="chat-msg ai" style="max-width:85%;padding:8px 12px;border-radius:12px;font-size:.8rem;background:white;align-self:flex-start;border:1px solid rgba(201,167,235,.15)">🌸 你好呀~我是小月亮的学习助手！有什么考研问题尽管问我哦~</div></div><div class="chat-typing" id="chat-typing" style="padding:8px 12px;font-size:.75rem;color:#7A6F90;display:none;align-self:flex-start">💭 小月亮正在思考...</div><div class="chat-quick-questions" id="chat-quick" style="display:flex;flex-wrap:wrap;gap:4px;padding:6px 12px;border-top:1px solid rgba(201,167,235,.1)"><button class="chat-quick-btn" id="cq0">今天学什么？</button><button class="chat-quick-btn" id="cq1">学不动了😭</button><button class="chat-quick-btn" id="cq2">给点鼓励！</button><button class="chat-quick-btn" id="cq3">知识点测试</button></div><div class="chat-input-area" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(201,167,235,.15);background:white;border-radius:0 0 18px 18px"><input class="chat-input" id="chat-input" placeholder="输入消息，按 Enter 发送..." style="flex:1;border:1px solid rgba(201,167,235,.25);border-radius:10px;padding:8px 12px;font-size:.8rem;outline:none;background:#FFE4F0"><button class="chat-send" id="chat-send" style="padding:8px 16px;border-radius:10px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;font-size:.8rem;cursor:pointer">发送</button></div></div><div class="overlay" id="celebration-overlay"><div class="overlay-content"><span style="font-size:3rem;display:block;margin-bottom:10px" id="celeb-icon">🎉</span><div style="font-size:1rem;line-height:1.6;margin-bottom:16px" id="celeb-text">太棒了！全部完成！</div><div style="font-size:.85rem;color:#7A6F90;margin-bottom:16px" id="celeb-sub">🌟 你是最闪亮的小月亮！</div><button class="overlay-btn" id="celeb-close" style="padding:8px 24px;border-radius:12px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;font-size:.9rem;cursor:pointer">🥳 继续加油！</button></div></div><div class="quiz-overlay" id="quiz-overlay" style="position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.3)"><div class="quiz-card" id="quiz-content" style="background:rgba(255,255,255,.88);border-radius:18px;padding:24px;max-width:500px;width:90%"></div></div>
+<div class="card" style="margin-top:12px"><div class="card-title">📝 周考核</div><div id="quiz-status" style="font-size:.75rem;color:#7A6F90;text-align:center;padding:8px">周日8:30开放考核</div></div></div></div></div><button class="chat-toggle-btn" id="chat-toggle">💬<span class="unread-dot" id="chat-unread" style="position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#E74C3C;border:2px solid white;display:none"></span></button><div class="chat-panel" id="chat-panel"><div class="chat-header" style="padding:12px 16px;background:linear-gradient(135deg,#FFE4F0,#E8D5F5);display:flex;align-items:center;justify-content:space-between;flex-shrink:0"><span style="font-weight:700;font-size:.9rem">💬 小月亮AI助手</span><button class="chat-close" id="chat-close" style="background:none;border:none;font-size:1.1rem;cursor:pointer;color:#7A6F90">✕</button></div><div class="chat-messages" id="chat-messages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:rgba(248,180,217,.03)"><div class="chat-msg ai" style="max-width:85%;padding:8px 12px;border-radius:12px;font-size:.8rem;background:white;align-self:flex-start;border:1px solid rgba(201,167,235,.15)">🌅 你好呀~我是小月亮的学习助手！有什么考研问题尽管问我哦~</div></div><div class="chat-typing" id="chat-typing" style="padding:8px 12px;font-size:.75rem;color:#7A6F90;display:none;align-self:flex-start">💭 小月亮正在思考...</div><div class="chat-quick-questions" id="chat-quick" style="display:flex;flex-wrap:wrap;gap:4px;padding:6px 12px;border-top:1px solid rgba(201,167,235,.1)"><button class="chat-quick-btn" id="cq0">今天学什么？</button><button class="chat-quick-btn" id="cq1">学不动了😭</button><button class="chat-quick-btn" id="cq2">给点鼓励！</button><button class="chat-quick-btn" id="cq3">知识点测试</button></div><div class="chat-input-area" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(201,167,235,.15);background:white;border-radius:0 0 18px 18px"><input class="chat-input" id="chat-input" placeholder="输入消息，按 Enter 发送..." style="flex:1;border:1px solid rgba(201,167,235,.25);border-radius:10px;padding:8px 12px;font-size:.8rem;outline:none;background:#FFE4F0"><button class="chat-send" id="chat-send" style="padding:8px 16px;border-radius:10px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;font-size:.8rem;cursor:pointer">发送</button></div></div><div class="overlay" id="celebration-overlay"><div class="overlay-content"><span style="font-size:3rem;display:block;margin-bottom:10px" id="celeb-icon">🌅</span><div style="font-size:1rem;line-height:1.6;margin-bottom:16px" id="celeb-text">太棒了！全部完成！</div><div style="font-size:.85rem;color:#7A6F90;margin-bottom:16px" id="celeb-sub">🌅 你是最闪亮的小月亮！</div><button class="overlay-btn" id="celeb-close" style="padding:8px 24px;border-radius:12px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;font-size:.9rem;cursor:pointer">🥳 继续加油！</button></div></div><div class="quiz-overlay" id="quiz-overlay" style="position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.3)"><div class="quiz-card" id="quiz-content" style="background:rgba(255,255,255,.88);border-radius:18px;padding:24px;max-width:500px;width:90%"></div></div>
 <script>
 // CONFIG
 const BLOCKS = [
   {id:"morning",label:"🌅 上午学习区",icon:"🌅",time:"~12:00",color:"morning",startHour:5,endHour:12,isRest:false},
-  {id:"lunch",label:"🍚 午休时间",icon:"🍚",time:"12:00-14:00",color:"rest",startHour:12,endHour:14,isRest:true},
-  {id:"afternoon",label:"🌤 下午学习区",icon:"🌤",time:"14:00~18:00",color:"afternoon",startHour:14,endHour:18,isRest:false},
+  {id:"lunch",label:"🌅 午休时间",icon:"🌅",time:"12:00-14:00",color:"rest",startHour:12,endHour:14,isRest:true},
+  {id:"afternoon",label:"🌅 下午学习区",icon:"🌅",time:"14:00~18:00",color:"afternoon",startHour:14,endHour:18,isRest:false},
   {id:"dinner",label:"🥗 晚餐休息",icon:"🥗",time:"18:00-20:00",color:"rest",startHour:18,endHour:20,isRest:true},
-  {id:"evening",label:"🌙 晚间学习区",icon:"🌙",time:"20:00~",color:"evening",startHour:20,endHour:23,isRest:false}
+  {id:"evening",label:"🌅 晚间学习区",icon:"🌅",time:"20:00~",color:"evening",startHour:20,endHour:23,isRest:false}
 ];
-const SUBS = {english:{n:"📖 英语",t:"tag-english",s:"英语"},edu333:{n:"📚 教综",t:"tag-edu333",s:"教综"},politics:{n:"🏛 政治",t:"tag-politics",s:"政治"},poli806:{n:"🎯 思政806",t:"tag-poli806",s:"思政806"}};
+const SUBS = {english:{n:"📖 英语",t:"tag-english",s:"英语"},edu333:{n:"📚 教综",t:"tag-edu333",s:"教综"},politics:{n:"🌅 政治",t:"tag-politics",s:"政治"},poli806:{n:"🌅 思政806",t:"tag-poli806",s:"思政806"}};
 
 const WC = {english:[
   {m:"阅读理解·细节理解题",f:"List 1-100: 定位关键词+同义替换"},
-  {m:"阅读理解·主旨大意题",f:"List 101-200: 首尾段+转折词"},
+  {m:"阅读理解·主旨大意题",f:"List 101-200: 尾段+转折词"},
   {m:"阅读理解·推理判断题",f:"List 201-300: 隐含推断+迷惑选项"},
   {m:"阅读理解·词义猜测题",f:"List 301-400: 上下文线索+词根词缀"},
   {m:"英译中翻译专项",f:"List 401-500: 长难句断句+语序调整"},
@@ -170,19 +203,19 @@ poli806:[
 // GREETINGS/ENCOURAGE/TOXIC
 const GREETINGS = [
   "早安呀小月亮~☀ 新的一天新的进步！",
-  "早上好~今天也要闪闪发光哦！🌸",
+  "早上好~今天也要闪闪发光哦！🌅",
   "早安！又离梦想近了一步，加油！✨",
   "今天也是元气满满的一天！冲鸭~💪",
   "早上好呀~最好的投资就是投资自己！📚",
-  "早安！学习是一天最好的打开方式🌟",
+  "早安！学习是一天最好的打开方式🌅",
   "叮！你的专属加油包已送达📦 今天也要加油！",
-  "早安~坚持就是胜利，你是最棒的小月亮🌙"
+  "早安~坚持就是胜利，你是最棒的小月亮🌅"
 ];
-const TASK_OK = ["太棒了！一个任务搞定！🎉","不错不错，继续保持~✨","小月亮真棒！💪","好厉害！效率很高！🌟","完成一个，离目标又近一步！🎯","优秀！这就是考研人的状态！🔥","很好，奖励一朵小红花🌸","继续加油，状态不错~✨","每一步都算数！🌈","nice！学习能力值+10📈"];
-const ALL_DONE = ["🎉🎉 全部完成！你是今天的MVP！","✨✨ 恭喜小月亮完成所有任务！","💫 全部搞定，真为你骄傲！","🌟 完美收工！任务清零！","🎊 大成功！今日任务全部拿下！","👑 考研女王就是你！"];
-const REST_GO = ["{lbl}时间到啦~快去休息！🍚","{lbl}~别学了！身体最重要！⚡","到{lbl}了！赶紧去休息！🥰","学习重要，但你更重要！{lbl}去放松~☕","{lbl}咯~放心去休息吧！😋","再学我要生气了！{lbl}必须休息！💢"];
+const TASK_OK = ["太棒了！一个任务搞定！🌅","不错不错，继续保持~✨","小月亮真棒！💪","好厉害！效率很高！🌅","完成一个，离目标又近一步！🌅","优秀！这就是考研人的状态！🔥","很好，奖励一朵小红花🌅","继续加油，状态不错~✨","每一步都算数！🌅","nice！学习能力值+10📈"];
+const ALL_DONE = ["🌅🌅 全部完成！你是今天的MVP！","✨✨ 恭喜小月亮完成所有任务！","💫 全部搞定，真为你骄傲！","🌅 完美收工！任务清零！","🌅 大成功！今日任务全部拿下！","👑 考研女王就是你！"];
+const REST_GO = ["{lbl}时间到啦~快去休息！🌅","{lbl}~别学了！身体最重要！⚡","到{lbl}了！赶紧去休息！🥰","学习重要，但你更重要！{lbl}去放松~☕","{lbl}咯~放心去休息吧！😋","再学我要生气了！{lbl}必须休息！💢"];
 const LATE_TX = [
-  "某人迟到了呢~太阳晒屁股了才想起来学习？🌚",
+  "某人迟到了呢~太阳晒屁股了才想起来学习？🌅",
   "哟~还知道来打卡？我以为你今天放假了😏",
   "迟到这么久，昨晚跟枕头深度交流了？💢",
   "知道几点了吗？你迟到了！⏰",
@@ -190,7 +223,7 @@ const LATE_TX = [
   "迟到专业户就是你吧？考研可不考睡懒觉😤",
   "你知道你迟了多久吗？别人一套阅读都做完了📖",
   "很好，又迟到。毒舌技能又要升级了👿",
-  "我不想说话了，迟到大王🌚"
+  "我不想说话了，迟到大王🌅"
 ];
 const NIGHT_TX = [
   "都十点多了！任务还没完，你在干嘛？😤",
@@ -209,7 +242,7 @@ function fd(d){return d.toLocaleDateString("zh-CN",{month:"long",day:"numeric",w
 function nm(){const d=new Date();return d.getHours()*60+d.getMinutes()}
 function wc(s,w){const a=WC[s];return a[(w-1)%a.length]}
 
-function defState(){return {completed:{},restChecked:{},streak:0,maxStreak:0,quizResults:{},lastGreeting:"",lastToxic:""}}
+function defState(){return {completed:{},restChecked:{},streak:0,maxStreak:0,quizResults:{},lastGreeting:"",lastToxic:"",summaries:{}}}
 let state;
 try{const s=localStorage.getItem("ms2");state=s?JSON.parse(s):defState();
 if(!state.completed)state.completed={};if(!state.restChecked)state.restChecked={}
@@ -225,7 +258,7 @@ function getWN(){return wn(new Date())}
 
 // VOICE
 let vOn=true,vBusy=false;
-function tgV(){vOn=!vOn;const e=document.getElementById("voice-toggle");e.textContent=vOn?"🔊 已开启":"🔇 已关闭";e.className="voice-toggle"+(vOn?" on":"");document.getElementById("voice-status").textContent=vOn?"🎤 晓晓 ready":"🔇 已静音"}
+function tgV(){vOn=!vOn;const e=document.getElementById("voice-toggle");e.textContent=vOn?"🔊 已开启":"🔇 已关闭";e.className="voice-toggle"+(vOn?" on":"");document.getElementById("voice-status").textContent=vOn?"🌅 晓晓 ready":"🔇 已静音"}
 let _vReady=false,_voices=[];
 
 // Pre-load voices
@@ -262,7 +295,7 @@ async function spT(t){
       a.onended=()=>{vBusy=false};a.onerror=()=>{vBusy=false};await a.play()
     }catch(e2){vBusy=false}
   }
-}}
+}
 
 // AI ENGINE
 const AI = {study:[
@@ -271,21 +304,21 @@ const AI = {study:[
   [/效率|专注|分心|玩手机|集中/,["试试番茄工作法：专注25分钟休息5分钟！","手机放到看不见的地方，学完再解锁！",
     "分心很正常！深呼吸3次，告诉自己就学5分钟~","在桌上贴便签提醒自己！"]]],
 encourage:[
-  [/加油|鼓励|坚持|努力|累|心态|emo|焦虑|压力/,["你已经坚持了这么久，已经很了不起了！🌟",
-    "考研是马拉松不是冲刺，累了就休息但别放弃！💪","焦虑的反面是具体，去做一道题！🎯",
-    "你的努力不会辜负你，每天进步一点点！🌈","你比你想象的更强大！✨"]],
-  [/.*/,["今天也很棒呢！继续加油~🌸","每一步都算数！💫","相信自己，你有改变一切的力量！🌟","加油！未来的研究生！💪"]]],
+  [/加油|鼓励|坚持|努力|累|心态|emo|焦虑|压力/,["你已经坚持了这么久，已经很了不起了！🌅",
+    "考研是马拉松不是冲刺，累了就休息但别放弃！💪","焦虑的反面是具体，去做一道题！🌅",
+    "你的努力不会辜负你，每天进步一点点！🌅","你比你想象的更强大！✨"]],
+  [/.*/,["今天也很棒呢！继续加油~🌅","每一步都算数！💫","相信自己，你有改变一切的力量！🌅","加油！未来的研究生！💪"]]],
 toxic:[
-  [/没学|不想学|摆烂|放弃|摸鱼|偷懒/,["某人又在和床谈恋爱？知识点不配拥有你的时间？🌚",
+  [/没学|不想学|摆烂|放弃|摸鱼|偷懒/,["某人又在和床谈恋爱？知识点不配拥有你的时间？🌅",
     "摆烂一时爽，考试火葬场。😏","别人在背书你在发呆，差距就是这么拉开的！",
     "你摸的鱼，都会在考场上化成眼泪流出来~","你今天偷懒就是在给竞争对手送分！⏰"]],
-  [/.*/,["某人今天没打卡？想要小红花还是黄牌？🌚","看来今天是躺平日，那你躺吧~😤","你就是拖延症晚期！💢"]]],
+  [/.*/,["某人今天没打卡？想要小红花还是黄牌？🌅","看来今天是躺平日，那你躺吧~😤","你就是拖延症晚期！💢"]]],
 chat:[
-  [/你好|hi|嗨|hello|早上好|下午好|晚上好/,["你好呀~今天元气满满吗？🌸","嗨嗨！小月亮在线等你的学习问题！📚"]],
-  [/晚安|睡了|困|睡觉/,["晚安~做个好梦！明天继续加油🌙","早点休息，睡好才能学好！💤"]],
-  [/.*/,["嗯~这个问题建议先从基础概念入手~","好问题！但学习没有捷径，坚持就是最好的方法💫","不要想太多，行动是最好的答案！💪","与其纠结，不如先完成今天的任务！🎯"]]]};
+  [/你好|hi|嗨|hello|早上好|下午好|晚上好/,["你好呀~今天元气满满吗？🌅","嗨嗨！小月亮在线等你的学习问题！📚"]],
+  [/晚安|睡了|困|睡觉/,["晚安~做个好梦！明天继续加油🌅","早点休息，睡好才能学好！💤"]],
+  [/.*/,["嗯~这个问题建议先从基础概念入手~","好问题！但学习没有捷径，坚持就是最好的方法💫","不要想太多，行动是最好的答案！💪","与其纠结，不如先完成今天的任务！🌅"]]]};
 
-const FALL = ["嗯~让我想想…建建议先从基础入手📚","好问题！但方法千千万，适合自己才是最好的~","不要想太多！行动是最好的答案💪","与其纠结，不如先完成今天的任务！🎉"];
+const FALL = ["嗯~让我想想…建建议先从基础入手📚","好问题！但方法千千万，适合自己才是最好的~","不要想太多！行动是最好的答案💪","与其纠结，不如先完成今天的任务！🌅"];
 
 let cH=[],uR=[];
 
@@ -341,7 +374,7 @@ function rTB(){
       h+='<div style="padding:12px 14px;text-align:center"><button class="task-rest-btn" onclick="tR(\''+b.id+'\')">✅ 打卡休息</button><div style="font-size:.7rem;color:#7A6F90;margin-top:6px">休息时间到~记得好好放松！</div></div>';
       else if(rd)h+='<div style="padding:12px 14px;text-align:center;font-size:.8rem;color:#27AE60">✅ 休息打卡完成！</div>';
       else h+='<div style="padding:12px 14px;text-align:center;font-size:.75rem;color:#7A6F90">⏳ 休息时间还没到~</div>'}
-    else if(bt.length===0)h+='<div class="task-empty">🎉 暂时没有任务~</div>';
+    else if(bt.length===0)h+='<div class="task-empty">🌅 暂时没有任务~</div>';
     else bt.forEach(tk=>{const d=!!ck[tk.id];
       h+='<div class="task-item'+(d?" done":"")+'" draggable="true" ondragstart="hDS(event)" ondragover="hDO(event)" ondrop="hD(event)" data-id="'+tk.id+'">';
       h+='<div class="task-cb'+(d?" checked":"")+'" onclick="tT(\''+tk.id+'\')">'+(d?"✓":"")+'</div>';
@@ -372,12 +405,12 @@ function tT(id){
 function tR(bid){
   const t=ts();if(!state.restChecked[t])state.restChecked[t]={};
   state.restChecked[t][bid]=Date.now();sv();rTB();const b=BLOCKS.find(x=>x.id===bid);
-  const m=b&&b.id==="lunch"?"午休打卡！好好吃饭下午继续加油🍚":"晚餐打卡！好好休息晚上继续发光🥗";sT(m,"rest")}
+  const m=b&&b.id==="lunch"?"午休打卡！好好吃饭下午继续加油🌅":"晚餐打卡！好好休息晚上继续发光🥗";sT(m,"rest")}
 
 function cAD(){
   const t=ts(),ck=getC(t),tks=window._tks||genT(),sk=tks.filter(tk=>{const b=BLOCKS.find(x=>x.id===tk.blockId);return b&&!b.isRest});
   const ad=sk.every(tk=>ck[tk.id]);if(ad&&!aDF&&sk.length>0){aDF=true;
-    const m=ALL_DONE[Math.floor(Math.random()*ALL_DONE.length)];sT(m,"encourage");spT(m);sC2("🎉","全部完成！","你今天是真正的学习王者！🌟")}
+    const m=ALL_DONE[Math.floor(Math.random()*ALL_DONE.length)];sT(m,"encourage");spT(m);sC2("🌅","全部完成！","你今天是真正的学习王者！🌅")}
   if(!ad)aDF=false}
 
 function sT(m,tp){const c=document.getElementById("toast-container"),d=document.createElement("div");
@@ -391,7 +424,7 @@ function sC2(ic,tx,sb){
   document.getElementById("celeb-text").textContent=tx;
   document.getElementById("celeb-sub").textContent=sb;
   document.getElementById("celebration-overlay").style.display="flex";
-  const ps=["🌟","✨","⭐","💫","🌸","💖","🎉","🎊","🌈"];
+  const ps=["🌅","✨","⭐","💫","🌅","💖","🌅","🌅","🌅"];
   for(let i=0;i<25;i++){const e=document.createElement("div");e.className="celeb-particle";
     e.textContent=ps[i%ps.length];e.style.left=(40+Math.random()*20)+"%";e.style.top=(40+Math.random()*20)+"%";
     e.style.setProperty("--tx-end",(Math.cos(Math.random()*6.28)*150)+"px");
@@ -409,7 +442,7 @@ function uS(){
     if(tk.length>=3)s++;else if(i===0&&tk.length>0)s++;else break}
   state.streak=s;if(s>state.maxStreak)state.maxStreak=s}
 
-function gB(s){return s>=100?{i:"🌙",t:"终极魔法少女"}:s>=60?{i:"🌈",t:"传说魔法使"}:s>=30?{i:"👑",t:"魔法大师"}:s>=21?{i:"💫",t:"高级魔法使"}:s>=14?{i:"🌟",t:"中级魔法使"}:s>=7?{i:"⭐",t:"初级魔法使"}:s>=3?{i:"✨",t:"见习魔法使"}:{i:"🌱",t:"萌芽魔法使"}}
+function gB(s){return s>=100?{i:"🌅",t:"终极魔法少女"}:s>=60?{i:"🌅",t:"传说魔法使"}:s>=30?{i:"👑",t:"魔法大师"}:s>=21?{i:"💫",t:"高级魔法使"}:s>=14?{i:"🌅",t:"中级魔法使"}:s>=7?{i:"⭐",t:"初级魔法使"}:s>=3?{i:"✨",t:"见习魔法使"}:{i:"🌅",t:"萌芽魔法使"}}
 
 let tCD=false;
 function cTC(){
@@ -471,7 +504,7 @@ function rC(){
 function rQ(){
   const e=document.getElementById("quiz-status");
   if(dw()===0){const n=nm();if(n>=510&&n<600)
-    e.innerHTML='<button onclick="sQz()" style="padding:6px 20px;border-radius:10px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;cursor:pointer;font-size:.8rem">🎯 开始本周考核</button>';
+    e.innerHTML='<button onclick="sQz()" style="padding:6px 20px;border-radius:10px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;cursor:pointer;font-size:.8rem">🌅 开始本周考核</button>';
     else if(n<510)e.textContent="📝 本周考核8:30开放";else e.textContent="⏰ 本周考核时间已过~"}
   else e.textContent="📝 周日8:30开放考核~"}
 
@@ -484,7 +517,7 @@ function rR(){
 
 // QUIZ
 let qS=null;
-const QZ={english:[{q:"阅读main idea类题常见出题位置？",a:"首段+尾段+各段首句"},{q:"英二翻译评分忠实vs通顺谁优先？",a:"忠实是基础，通顺是加分"},{q:"完形填空中and/but/or的线索在哪？",a:"前后句逻辑关系"}],
+const QZ={english:[{q:"阅读main idea类题常见出题位置？",a:"段+尾段+各段句"},{q:"英二翻译评分忠实vs通顺谁优先？",a:"忠实是基础，通顺是加分"},{q:"完形填空中and/but/or的线索在哪？",a:"前后句逻辑关系"}],
 edu333:[{q:"教育一词最早见于哪部文献？",a:"孟子·尽心上"},{q:"皮亚杰认知发展四阶段？",a:"感知运动→前运算→具体运算→形式运算"},{q:"赫尔巴特四段教学法？",a:"明了→联想→系统→方法"}],
 politics:[{q:"哲学基本问题两方面？",a:"①思维与存在何者第一性 ②是否可知"},{q:"矛盾特殊性要求什么方法论？",a:"具体问题具体分析"},{q:"新时代主要矛盾？",a:"美好生活需要vs不平衡不充分发展"}],
 poli806:[{q:"思政课核心素养四维？",a:"政治认同/科学精神/法治意识/公共参与"},{q:"议题式教学的核心特征？",a:"以议题为线索，以情境为载体"},{q:"说课的基本环节？",a:"说教材→说学情→说目标→说方法→说过程→说反思"}]};
@@ -496,15 +529,15 @@ function sQz(){
   qS={qs,i:0,ans:{},t:qs.length};sQQ();document.getElementById("quiz-overlay").style.display="flex"}
 function sQQ(){
   const q=qS;const c=document.getElementById("quiz-content");
-  if(q.i>=q.t){fQ();return}const qq=q.qs[q.i];const sn={english:"📖英语",edu333:"📚教综",politics:"🏛政治",poli806:"🎯思政"};
+  if(q.i>=q.t){fQ();return}const qq=q.qs[q.i];const sn={english:"📖英语",edu333:"📚教综",politics:"🌅政治",poli806:"🌅思政"};
   c.innerHTML='<div style="font-size:1.1rem;font-weight:700;text-align:center;margin-bottom:16px">📝 考核 <span style="font-size:.7rem;color:#7A6F90">'+(q.i+1)+"/"+q.t+'</span></div><div style="font-size:.75rem;text-align:center;color:#7A6F90;margin-bottom:10px">'+(sn[qq.sub]||qq.sub)+'</div><div style="font-size:.85rem;line-height:1.6;margin-bottom:12px">'+(q.i+1)+". "+qq.q+'</div><div style="text-align:center;margin:12px 0"><button class="quiz-opt" onclick="aQ(true)" style="padding:8px 20px;border-radius:10px;border:1px solid #F8B4D9;background:white;cursor:pointer;margin-right:10px">✅ 已掌握</button><button class="quiz-opt" onclick="aQ(false)" style="padding:8px 20px;border-radius:10px;border:1px solid #F8B4D9;background:white;cursor:pointer">📖 需复习</button></div><div style="text-align:center;margin-top:10px;font-size:.75rem;color:#7A6F90">💡 '+qq.a+"</div>"}
 function aQ(k){qS.ans[qS.i]={q:qS.qs[qS.i],k};qS.i++;sQQ()}
 function fQ(){
   const q=qS,n=Object.keys(q.ans).length,k=Object.values(q.ans).filter(x=>x.k).length,s=n>0?Math.round(k/n*100):0;
   const wk=new Date().getFullYear()+"-W"+String(wn(new Date())).padStart(2,"0");state.quizResults[wk]={s};sv();
-  const c=document.getElementById("quiz-content"),en=s>=90?"🌟 太棒了！":s>=70?"✨ 不错！":s>=50?"💪 还需加把劲！":"🌱 效果不太好～";
+  const c=document.getElementById("quiz-content"),en=s>=90?"🌅 太棒了！":s>=70?"✨ 不错！":s>=50?"💪 还需加把劲！":"🌅 效果不太好～";
   const nd=Object.values(q.ans).filter(x=>!x.k).length;
-  c.innerHTML='<div style="font-size:1.1rem;font-weight:700;text-align:center;margin-bottom:16px">🎉 本周考核完成！</div><div style="text-align:center"><div style="font-size:3rem;font-weight:700;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">'+s+'</div><div style="font-size:.85rem;color:#7A6F90;margin-bottom:8px">掌握率</div><div style="font-size:.85rem;margin-bottom:12px">'+en+'</div></div><div style="text-align:center;font-size:.8rem;color:#7A6F90">📊 共考核 '+n+' 题 · 已掌握 '+(n-nd)+' 题 · 需复习 '+nd+' 题</div><div style="text-align:center;margin-top:16px"><button onclick="cQz()" style="padding:8px 24px;border-radius:12px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;cursor:pointer;font-size:.9rem">知道了！继续加油💪</button></div>';
+  c.innerHTML='<div style="font-size:1.1rem;font-weight:700;text-align:center;margin-bottom:16px">🌅 本周考核完成！</div><div style="text-align:center"><div style="font-size:3rem;font-weight:700;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">'+s+'</div><div style="font-size:.85rem;color:#7A6F90;margin-bottom:8px">掌握率</div><div style="font-size:.85rem;margin-bottom:12px">'+en+'</div></div><div style="text-align:center;font-size:.8rem;color:#7A6F90">📊 共考核 '+n+' 题 · 已掌握 '+(n-nd)+' 题 · 需复习 '+nd+' 题</div><div style="text-align:center;margin-top:16px"><button onclick="cQz()" style="padding:8px 24px;border-radius:12px;border:none;background:linear-gradient(135deg,#F8B4D9,#C9A7EB);color:white;cursor:pointer;font-size:.9rem">知道了！继续加油💪</button></div>';
   const cm=s>=70?"考核完成！正确率"+s+"%太棒了！":"考核完成，正确率"+s+"%，继续加油哦！";sT(cm,"encourage");spT(cm)}
 function cQz(){document.getElementById("quiz-overlay").style.display="none";qS=null}
 
@@ -569,6 +602,19 @@ function closeSummaryHistory(){document.getElementById("quiz-overlay").style.dis
 
 // Call loadSummary after init
 
+function showToast(msg, type){
+  var c=document.getElementById('toast-container');
+  if(!c){c=document.createElement('div');c.id='toast-container';
+    c.style.cssText='position:fixed;top:60px;right:10px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;max-width:280px';
+    document.body.appendChild(c)}
+  var d=document.createElement('div');
+  d.style.cssText='padding:10px 18px;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 4px 16px rgba(180,140,200,.2);font-size:.8rem;margin-bottom:4px;border-left:4px solid '+(type==='encourage'?'#27AE60':type==='toxic'?'#E74C3C':'#C9A7EB')+';transition:all .3s;opacity:0;transform:translateX(20px)';
+  d.textContent=msg;
+  c.appendChild(d);
+  setTimeout(function(){d.style.opacity='1';d.style.transform='translateX(0)'},10);
+  setTimeout(function(){d.style.opacity='0';d.style.transform='translateX(20px)';setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},300)},3000);
+}
+
 function init(){
   iS();uS();rA();loadSummary();
   // Bind events
@@ -586,31 +632,37 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 </script>
 <div id="audio-activate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,240,245,.95),rgba(245,230,255,.95));backdrop-filter:blur(8px);cursor:pointer;font-size:1.1rem;color:#4A3F5C;text-align:center;line-height:1.6;flex-direction:column;gap:8px">
-  <span style="font-size:3rem">🌸</span>
+  <span style="font-size:3rem">🌅</span>
   <span>轻触开启语音陪伴~</span>
   <span style="font-size:.85rem;color:#7A6F90">点击后开始今天的考研之旅</span>
 </div>
 <script>
 document.getElementById("audio-activate").onclick=function(){
   this.style.display="none";
-  // Trigger audio context
   if(window.speechSynthesis){
-    const u=new SpeechSynthesisUtterance(" ");
-    u.volume=0;
-    window.speechSynthesis.speak(u);
-    window.speechSynthesis.cancel();
-    // Load voices
-    setTimeout(()=>{
-      window.speechSynthesis.getVoices();
+    try{
+      var u=new SpeechSynthesisUtterance(" ");
+      u.volume=0;
+      window.speechSynthesis.speak(u);
+      window.speechSynthesis.cancel();
+    }catch(e){}
+    setTimeout(function(){
+      try{window.speechSynthesis.getVoices()}catch(e){}
       _voices=window.speechSynthesis.getVoices();
       _vReady=_voices.length>0;
-      // Now play greeting
-      const today=ts();
-      if(state.lastGreeting!==today){
-        const msg=GREETINGS[Math.floor(Math.random()*GREETINGS.length)];
-        state.lastGreeting=today;sv();
-        setTimeout(()=>spT(msg),500);
-      }
+      setTimeout(function(){
+        try{
+          if(typeof spT==="function"){
+            var today=new Date().toISOString().slice(0,10);
+            if(typeof state!=="undefined"&&state.lastGreeting!==today){
+              var msgs=["早安呀小月亮~今天也要元气满满地学习哦！🌅","新的一天又开始啦！今天的你也闪闪发光哦~✨","来吧，翻开书卷，今天会比昨天更棒！🌟","小月亮，你知道吗？坚持本身就是一件很酷的事！💪","学习不是负担，是你通向梦想的阶梯，加油！🌈"];
+              var msg=msgs[Math.floor(Math.random()*msgs.length)];
+              spT(msg);
+              if(typeof state!=="undefined"){state.lastGreeting=today;if(typeof sv==="function")sv()}
+            }
+          }
+        }catch(e){}
+      },800);
     },300);
   }
 };
